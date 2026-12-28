@@ -1,0 +1,75 @@
+---
+import { navigation, site } from '../data/site';
+
+const path = Astro.url.pathname;
+---
+
+<header class="bg-plum text-white">
+  <div class="shell flex items-center justify-between py-5">
+    <a href="/" class="text-2xl font-bold tracking-tight">{site.name}</a>
+
+    <nav aria-label="Main" class="hidden md:block">
+      <ul class="flex gap-8">
+        {
+          navigation.map(({ label, href }) => (
+            <li>
+              <a
+                href={href}
+                aria-current={path === href ? 'page' : undefined}
+                class="block border-b-2 border-transparent py-2 font-medium hover:border-lilac-deep aria-[current=page]:border-marigold"
+              >
+                {label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    {/* The popover API handles opening, Escape and outside clicks without JavaScript. */}
+    <button
+      type="button"
+      popovertarget="mobile-menu"
+      class="rounded-full border-2 border-lilac-deep px-5 py-2 font-semibold md:hidden"
+    >
+      Menu
+    </button>
+  </div>
+
+  <div
+    id="mobile-menu"
+    popover
+    class="fixed inset-x-0 top-0 bottom-auto m-0 w-full max-w-none bg-plum text-white backdrop:bg-ink/60 md:hidden"
+  >
+    <div class="shell pt-5 pb-8">
+      <div class="flex items-center justify-between">
+        <span class="text-2xl font-bold tracking-tight">{site.name}</span>
+        <button
+          type="button"
+          popovertarget="mobile-menu"
+          popovertargetaction="hide"
+          class="rounded-full border-2 border-lilac-deep px-5 py-2 font-semibold"
+        >
+          Close
+        </button>
+      </div>
+      <nav aria-label="Mobile" class="mt-6">
+        <ul>
+          {
+            navigation.map(({ label, href }) => (
+              <li>
+                <a
+                  href={href}
+                  aria-current={path === href ? 'page' : undefined}
+                  class="block py-3 text-3xl font-semibold tracking-tight aria-[current=page]:text-marigold"
+                >
+                  {label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,68 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/schibsted-grotesk';
+
+@theme {
+  --font-sans: 'Schibsted Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+
+  /* Provisional brand palette. Replace these when real colours are chosen. */
+  --color-plum: #3b1530;
+  --color-plum-soft: #6b3a5c;
+  --color-lilac: #f1eaf1;
+  --color-lilac-deep: #d9c8d8;
+  --color-marigold: #f5bd3d;
+  --color-ink: #24111f;
+
+  --text-display: clamp(2.5rem, 1.6rem + 4.2vw, 5rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.035em;
+  --text-title: clamp(1.75rem, 1.4rem + 1.6vw, 2.75rem);
+  --text-title--line-height: 1.1;
+  --text-title--letter-spacing: -0.025em;
+}
+
+@layer base {
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-semibold text-balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-marigold);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px var(--color-plum);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12;
+  }
+
+  /* Placeholder text: visible on both light and dark backgrounds. */
+  .placeholder {
+    @apply bg-transparent text-inherit underline decoration-marigold decoration-dashed decoration-2 underline-offset-[0.18em];
+  }
+
+  .button {
+    @apply inline-block rounded-full bg-marigold px-6 py-3 font-semibold text-ink hover:bg-white;
+  }
+
+  .button-on-light {
+    @apply inline-block rounded-full bg-plum px-6 py-3 font-semibold text-white hover:bg-plum-soft;
+  }
+
+  .text-link {
+    @apply font-semibold underline decoration-2 underline-offset-4 hover:decoration-marigold;
+  }
+}

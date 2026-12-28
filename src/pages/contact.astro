@@ -1,0 +1,30 @@
+---
+import PhotoPlaceholder from '../components/PhotoPlaceholder.astro';
+import Text from '../components/Text.astro';
+import { contactDetails } from '../data/site';
+import PageLayout from '../layouts/PageLayout.astro';
+---
+
+<PageLayout
+  title="Contact"
+  description="[Placeholder: say how to get in touch and how soon to expect a reply.]"
+  heading="Contact us"
+  intro="[Say the best way to reach you, what to include, and how soon you reply.]"
+>
+  {/* No form yet: it needs somewhere to send messages. See README.md. */}
+  <section class="shell grid gap-12 py-20 md:grid-cols-2 md:gap-20 md:py-28">
+    <dl class="space-y-8">
+      {
+        contactDetails.map(({ label, value }) => (
+          <div>
+            <dt class="text-plum-soft">{label}</dt>
+            <dd class="mt-1 text-2xl font-semibold tracking-tight">
+              <Text value={value} />
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+    <PhotoPlaceholder label="your premises, or a map of the area you cover" class="min-h-72" />
+  </section>
+</PageLayout>

@@ -1,0 +1,38 @@
+---
+import ContactBand from '../components/ContactBand.astro';
+import Text from '../components/Text.astro';
+import { services } from '../data/site';
+import PageLayout from '../layouts/PageLayout.astro';
+---
+
+<PageLayout
+  title="Services"
+  description="[Placeholder: list the main services and who they are for.]"
+  heading="Services"
+  intro="[One or two sentences to help visitors find the service they need.]"
+>
+  <div class="shell divide-y-2 divide-lilac py-10 md:py-16">
+    {
+      services.map((service) => (
+        <section class="grid gap-5 py-12 md:grid-cols-[2fr_3fr] md:gap-16">
+          <h2 class="text-title">
+            <Text value={service.name} />
+          </h2>
+          <div class="max-w-prose">
+            <p class="text-xl font-medium">
+              <Text value={service.summary} />
+            </p>
+            <p class="mt-5 text-lg leading-relaxed">
+              <Text value={service.detail} />
+            </p>
+            <p class="mt-5 text-lg">
+              <strong class="font-semibold">Best for:</strong> <Text value={service.audience} />
+            </p>
+          </div>
+        </section>
+      ))
+    }
+  </div>
+
+  <ContactBand />
+</PageLayout>

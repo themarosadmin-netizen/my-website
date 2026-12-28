@@ -1,0 +1,65 @@
+---
+import ContactBand from '../components/ContactBand.astro';
+import PhotoPlaceholder from '../components/PhotoPlaceholder.astro';
+import Text from '../components/Text.astro';
+import { services } from '../data/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="[what the business does]"
+  description="[Placeholder: describe the business, its main service and location in about 150 characters.]"
+>
+  <section class="bg-plum text-white">
+    <div class="shell grid gap-12 pt-12 md:grid-cols-[3fr_2fr] md:gap-16 md:pt-20">
+      <div class="md:pb-24">
+        <h1 class="text-display">
+          <Text value="[Say what you do, and for whom, in one plain sentence.]" />
+        </h1>
+        <p class="mt-7 max-w-[50ch] text-lg text-lilac md:text-xl">
+          <Text value="[Add one or two sentences on the result customers get and why they choose you.]" />
+        </p>
+        <div class="mt-9 flex flex-wrap items-center gap-x-8 gap-y-5">
+          <a href="/contact/" class="button">Contact us</a>
+          <a href="/services/" class="text-link">See our services</a>
+        </div>
+      </div>
+      <PhotoPlaceholder
+        label="your work, product or team"
+        class="-mb-12 aspect-[4/3] md:-mb-16 md:aspect-auto md:min-h-[26rem]"
+      />
+    </div>
+  </section>
+
+  <section class="shell pt-28 pb-20 md:pt-36 md:pb-28">
+    <h2 class="text-title">What we do</h2>
+    <ul class="mt-10 divide-y-2 divide-lilac">
+      {
+        services.map((service) => (
+          <li class="grid gap-2 py-7 md:grid-cols-[2fr_3fr] md:gap-16">
+            <h3 class="text-2xl tracking-tight">
+              <Text value={service.name} />
+            </h3>
+            <p class="max-w-prose text-lg">
+              <Text value={service.summary} />
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+    <a href="/services/" class="text-link mt-8 inline-block">See our services</a>
+  </section>
+
+  <section class="shell grid gap-10 pb-24 md:grid-cols-[2fr_3fr] md:gap-16 md:pb-32">
+    <PhotoPlaceholder label="the people behind the business" class="aspect-[4/3] md:aspect-square" />
+    <div class="self-center">
+      <h2 class="text-title">Who you will work with</h2>
+      <p class="mt-5 max-w-prose text-lg leading-relaxed">
+        <Text value="[Introduce the business in three or four sentences: who runs it, how long it has been going, and what it is known for.]" />
+      </p>
+      <a href="/about/" class="text-link mt-7 inline-block">About us</a>
+    </div>
+  </section>
+
+  <ContactBand />
+</BaseLayout>

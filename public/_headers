@@ -1,0 +1,21 @@
+# Response headers applied by Cloudflare Pages.
+# If you add a third-party script, font, form or embed, allow its domain
+# in the Content-Security-Policy or browsers will block it.
+/*
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+
+# File names contain a content hash, so they can be cached for a year.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Keep the pages.dev copies out of search results.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex

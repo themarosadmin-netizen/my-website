@@ -1,0 +1,65 @@
+---
+import ContactBand from '../components/ContactBand.astro';
+import PhotoPlaceholder from '../components/PhotoPlaceholder.astro';
+import Text from '../components/Text.astro';
+import PageLayout from '../layouts/PageLayout.astro';
+
+const facts = [
+  { label: 'Founded', value: '[Year]' },
+  { label: 'Based in', value: '[City, country]' },
+  { label: 'We serve', value: '[Areas or industries]' },
+];
+
+const team = ['[Role]', '[Role]', '[Role]'];
+---
+
+<PageLayout
+  title="About"
+  description="[Placeholder: say who runs the business, where it is based and what it is known for.]"
+  heading="About Themaros"
+  intro="[One or two sentences on why the business exists.]"
+>
+  <section class="shell grid gap-12 py-20 md:grid-cols-[3fr_2fr] md:gap-20 md:py-28">
+    <div>
+      <h2 class="text-title">Our story</h2>
+      <div class="mt-6 max-w-prose space-y-5 text-lg leading-relaxed">
+        <p><Text value="[How the business started and the problem it set out to solve.]" /></p>
+        <p><Text value="[What has changed since then: projects, customers or milestones you can back up.]" /></p>
+        <p><Text value="[How you work today and what customers can expect.]" /></p>
+      </div>
+    </div>
+    <dl class="space-y-6 self-start bg-lilac p-8">
+      {
+        facts.map(({ label, value }) => (
+          <div>
+            <dt class="text-plum-soft">{label}</dt>
+            <dd class="mt-1 text-xl font-semibold">
+              <Text value={value} />
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <section class="shell pb-24 md:pb-32">
+    <h2 class="text-title">Our team</h2>
+    <ul class="mt-10 grid gap-10 sm:grid-cols-3 sm:gap-8">
+      {
+        team.map((role) => (
+          <li>
+            <PhotoPlaceholder label="team member" class="aspect-[4/3] sm:aspect-[4/5]" />
+            <h3 class="mt-4 text-xl">
+              <Text value="[Name]" />
+            </h3>
+            <p>
+              <Text value={role} />
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <ContactBand />
+</PageLayout>

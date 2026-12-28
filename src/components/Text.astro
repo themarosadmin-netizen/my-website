@@ -1,0 +1,10 @@
+---
+/** Renders text, highlighting any [bracketed] placeholder content. */
+interface Props {
+  value: string;
+}
+
+const parts = Astro.props.value.split(/(\[[^\]]+\])/).filter(Boolean);
+---
+
+{parts.map((part) => (part.startsWith('[') ? <mark class="placeholder">{part}</mark> : part))}

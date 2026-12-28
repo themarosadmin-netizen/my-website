@@ -1,0 +1,40 @@
+---
+import '../styles/global.css';
+import Footer from '../components/Footer.astro';
+import Head from '../components/Head.astro';
+import Header from '../components/Header.astro';
+import { site } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+}
+---
+
+<!doctype html>
+<html lang={site.locale}>
+  <head>
+    <Head {...Astro.props} />
+  </head>
+  <body class="flex min-h-dvh flex-col">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-10 focus:bg-white focus:px-4 focus:py-2 focus:text-ink"
+    >
+      Skip to content
+    </a>
+    {
+      site.isDraft && (
+        <p class="bg-marigold px-5 py-2 text-center text-sm font-medium text-ink">
+          Draft site. Text in [brackets] is placeholder content.
+        </p>
+      )
+    }
+    <Header />
+    <main id="main" tabindex="-1" class="grow outline-none">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
