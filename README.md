@@ -33,6 +33,8 @@ Change colours and type in `src/styles/tokens.css` only. Tailwind's default pale
 - **Colours:** components use role names (`bg-surface`, `text-heading`, `text-supporting`, `border-line`, `bg-action`), not brand names. Add `class="inverse"` to a section to make it dark; the roles inside it adjust.
 - **Coral:** only for calls to action and active states. Put jet text on it, never white, and do not use it for text on white. Both fail contrast.
 - **Type:** Space Grotesk for headings and navigation, Inter for everything else. Use `type-hero`, `type-page`, `type-section`, `type-subsection`, `type-lead`, `type-caption` and `type-nav`.
+- **Glass:** use `glass` or `glass-dark` only for things that float over artwork, such as menus, controls and tile panels. Keep ordinary text on solid backgrounds.
+- **Motion:** `VariationStage` and `Loupe` are the only components with JavaScript. Both use springs that can be redirected mid-movement and respect reduced motion.
 
 The favicon, touch icon, share image and `theme-color` tag cannot read the tokens. Update them by hand if the palette changes.
 

@@ -1,0 +1,226 @@
+---
+/**
+ * One concept and four versions of it. A glass control slides between them.
+ * One spring value drives the lens, the frames and the backdrop together, so
+ * a drag or a new tap can redirect it at any point.
+ */
+import AdFrame from './AdFrame.astro';
+
+const versions = [
+  { version: 'hook', label: 'Hook', backdrop: 'bg-silver' },
+  { version: 'light', label: 'Light', backdrop: 'bg-coral-soft' },
+  { version: 'concept', label: 'Concept', backdrop: 'bg-silver-soft' },
+  { version: 'scene', label: 'Scene', backdrop: 'bg-silver' },
+  { version: 'ending', label: 'Ending', backdrop: 'bg-slate' },
+] as const;
+
+// The original concept sits in the middle, with its variations either side.
+const START = 2;
+---
+
+<figure>
+  <div class="stage" data-stage>
+    {versions.map(({ backdrop }) => <div class:list={['stage-backdrop', backdrop]} data-backdrop />)}
+    <div class="stage-track" data-track>
+      {
+        versions.map(({ version }) => (
+          <div class="stage-frame" data-frame>
+            <AdFrame version={version} />
+          </div>
+        ))
+      }
+    </div>
+    <div class="stage-control glass" role="group" aria-label="Show a version of the ad" data-control hidden>
+      <span class="stage-lens" data-lens></span>
+      {
+        versions.map(({ label }, index) => (
+          <button type="button" aria-pressed={index === START ? 'true' : 'false'}>
+            {label}
+          </button>
+        ))
+      }
+    </div>
+  </div>
+  {/* Bends whatever is behind the glass near its rim. The map is drawn below. */}
+  <svg width="0" height="0" class="absolute" aria-hidden="true">
+    <filter id="refract" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse" x="0" y="0">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="soft"></feGaussianBlur>
+      <feImage data-refract-map preserveAspectRatio="none" x="0" y="0" result="map"></feImage>
+      <feDisplacementMap in="soft" in2="map" scale="46" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+    </filter>
+  </svg>
+  <figcaption class="type-caption mt-4 text-center">Illustration with an invented product, not client work.</figcaption>
+</figure>
+
+<script>
+  const stage = document.querySelector<HTMLElement>('[data-stage]')!;
+  const control = stage.querySelector<HTMLElement>('[data-control]')!;
+  const lens = stage.querySelector<HTMLElement>('[data-lens]')!;
+  const track = stage.querySelector<HTMLElement>('[data-track]')!;
+  const frames = [...stage.querySelectorAll<HTMLElement>('[data-frame]')];
+  const backdrops = [...stage.querySelectorAll<HTMLElement>('[data-backdrop]')];
+  const buttons = [...control.querySelectorAll('button')];
+  const last = buttons.length - 1;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+
+  const STIFFNESS = 210;
+  const DAMPING = 23;
+
+  let position = buttons.findIndex((button) => button.getAttribute('aria-pressed') === 'true');
+  let velocity = 0;
+  let target = position;
+  let previous = 0;
+  let running = false;
+
+  control.hidden = false;
+
+  function render() {
+    lens.style.transform = `translateX(${position * 100}%) scaleX(${1 + Math.min(Math.abs(velocity) * 0.018, 0.16)})`;
+    const step = frames[1].offsetLeft - frames[0].offsetLeft;
+    track.style.transform = `translateX(${-position * step}px)`;
+    frames.forEach((frame, i) => {
+      const distance = Math.min(Math.abs(i - position), 1);
+      frame.style.transform = `scale(${1 - distance * 0.1})`;
+      // Each backdrop fades in over the one before it, which then switches off.
+      const cover = i === 0 ? 1 : Math.min(Math.max(position - i + 1, 0), 1);
+      backdrops[i].style.opacity = String(position >= i + 1 && i < last ? 0 : cover);
+    });
+  }
+
+  function tick(now: number) {
+    // Small fixed steps keep the spring stable if a frame is late.
+    let elapsed = Math.min((now - previous) / 1000, 0.05);
+    previous = now;
+    while (elapsed > 0) {
+      const dt = Math.min(elapsed, 0.004);
+      velocity += (STIFFNESS * (target - position) - DAMPING * velocity) * dt;
+      position += velocity * dt;
+      elapsed -= dt;
+    }
+    if (Math.abs(target - position) < 0.0005 && Math.abs(velocity) < 0.005) {
+      position = target;
+      velocity = 0;
+      running = false;
+    }
+    render();
+    if (running) requestAnimationFrame(tick);
+  }
+
+  function go(index: number) {
+    target = Math.min(Math.max(index, 0), last);
+    buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === target)));
+    if (reduced.matches) {
+      position = target;
+      velocity = 0;
+      render();
+    } else if (!running) {
+      running = true;
+      previous = performance.now();
+      requestAnimationFrame(tick);
+    }
+  }
+
+  buttons.forEach((button, i) => button.addEventListener('click', () => go(i)));
+
+  /** Drag either the glass control or the frames; both move the same value. */
+  function draggable(element: HTMLElement, unit: () => number) {
+    let start: { x: number; position: number } | undefined;
+    let dragging = false;
+    let sample = { x: 0, time: 0 };
+
+    element.addEventListener('pointerdown', (event) => {
+      if (event.button !== 0) return;
+      start = { x: event.clientX, position };
+      sample = { x: event.clientX, time: event.timeStamp };
+      dragging = false;
+    });
+    element.addEventListener('pointermove', (event) => {
+      if (!start) return;
+      if (!dragging) {
+        if (Math.abs(event.clientX - start.x) < 5) return;
+        dragging = true;
+        element.setPointerCapture(event.pointerId);
+        running = false;
+        start = { x: event.clientX, position };
+      }
+      let next = start.position + (event.clientX - start.x) / unit();
+      // Resist past either end.
+      if (next < 0) next *= 0.25;
+      if (next > last) next = last + (next - last) * 0.25;
+      const dt = (event.timeStamp - sample.time) / 1000;
+      if (dt > 0) velocity = velocity * 0.4 + ((event.clientX - sample.x) / unit() / dt) * 0.6;
+      sample = { x: event.clientX, time: event.timeStamp };
+      position = next;
+      render();
+    });
+    const end = (event: PointerEvent) => {
+      if (start && dragging) {
+        if (event.timeStamp - sample.time > 80) velocity = 0;
+        // Let go with speed and it carries on in that direction.
+        go(Math.round(position + Math.min(Math.max(velocity * 0.12, -1), 1)));
+      }
+      start = undefined;
+    };
+    element.addEventListener('pointerup', end);
+    element.addEventListener('pointercancel', end);
+    // A drag that ends over a button should not also press it.
+    element.addEventListener(
+      'click',
+      (event) => {
+        if (!dragging) return;
+        event.stopPropagation();
+        dragging = false;
+      },
+      true,
+    );
+  }
+
+  /**
+   * Draws the displacement map for the glass rim: red pushes sideways, green up
+   * and down, mid-grey does nothing. Only Chromium can use an SVG filter as a
+   * backdrop, so other browsers keep the plain blur.
+   */
+  function refract() {
+    const { offsetWidth: width, offsetHeight: height } = control;
+    if (!width || !height) return;
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    const context = canvas.getContext('2d')!;
+    const pixels = context.createImageData(width, height);
+    const radius = height / 2;
+    const rim = radius * 0.8;
+    for (let y = 0; y < height; y++) {
+      for (let x = 0; x < width; x++) {
+        // Vector from the pill's centre line to this pixel.
+        const dx = x + 0.5 - Math.min(Math.max(x + 0.5, radius), width - radius);
+        const dy = y + 0.5 - radius;
+        const distance = Math.hypot(dx, dy) || 1;
+        const bend = Math.min(Math.max((distance - (radius - rim)) / rim, 0), 1) ** 2;
+        const i = (y * width + x) * 4;
+        pixels.data[i] = 128 - (dx / distance) * bend * 127;
+        pixels.data[i + 1] = 128 - (dy / distance) * bend * 127;
+        pixels.data[i + 2] = 128;
+        pixels.data[i + 3] = 255;
+      }
+    }
+    context.putImageData(pixels, 0, 0);
+    const map = document.querySelector('[data-refract-map]')!;
+    map.setAttribute('href', canvas.toDataURL());
+    for (const element of [map, map.parentElement!]) {
+      element.setAttribute('width', String(width));
+      element.setAttribute('height', String(height));
+    }
+    control.classList.add('refracts');
+  }
+
+  if ('userAgentData' in navigator) {
+    refract();
+    new ResizeObserver(refract).observe(control);
+  }
+
+  draggable(control, () => lens.offsetWidth);
+  draggable(track, () => -(frames[1].offsetLeft - frames[0].offsetLeft));
+  addEventListener('resize', render);
+  render();
+</script>

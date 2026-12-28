@@ -3,7 +3,7 @@ import ContactBand from '../components/ContactBand.astro';
 import Engagements from '../components/Engagements.astro';
 import FaqList from '../components/FaqList.astro';
 import ServiceMap from '../components/ServiceMap.astro';
-import VariationSheet from '../components/VariationSheet.astro';
+import VariationStage from '../components/VariationStage.astro';
 import { differences, faqs, industries, outcomes, problems, processSteps } from '../data/content';
 import { canContact, cta } from '../data/site';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -13,8 +13,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   title="AI Video Ad Production for D2C Brands"
   description="Scale premium D2C video ad production with AI-assisted workflows, human editorial quality control and high-fidelity creative variations."
 >
-  <section class="shell grid items-center gap-14 pt-12 pb-20 lg:grid-cols-[6fr_5fr] lg:gap-14 lg:pt-14 lg:pb-24">
-    <div>
+  <section class="shell grid items-center gap-14 pt-32 pb-20 lg:grid-cols-[1fr_1fr] lg:gap-12 lg:pt-28 lg:pb-28">
+    <div class="settle">
       <h1 class="type-hero">Creative production built for performance.</h1>
       <p class="type-subsection mt-7 max-w-[34ch] text-subheading">
         High-fidelity AI video production for premium D2C brands.
@@ -39,7 +39,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <a href="/process/" class="text-link">Explore our production process</a>
       </div>
     </div>
-    <VariationSheet />
+    <VariationStage />
   </section>
 
   <section class="bg-surface-muted">

@@ -48,16 +48,16 @@
   --font-weight-hero: 700;
 
   /* ---- Fluid type scale: phone size, growth, desktop size ---- */
-  --text-hero: clamp(2.5rem, 1.9rem + 2.6vw, 4rem);
-  --text-hero--line-height: 1.05;
+  --text-hero: clamp(2.625rem, 1.9rem + 2.9vw, 4.25rem);
+  --text-hero--line-height: 1.03;
   --text-hero--letter-spacing: -0.035em;
 
   --text-page: clamp(2.25rem, 1.85rem + 1.7vw, 3.25rem);
   --text-page--line-height: 1.08;
   --text-page--letter-spacing: -0.03em;
 
-  --text-section: clamp(1.75rem, 1.45rem + 1.3vw, 2.5rem);
-  --text-section--line-height: 1.15;
+  --text-section: clamp(1.875rem, 1.45rem + 1.7vw, 2.875rem);
+  --text-section--line-height: 1.1;
   --text-section--letter-spacing: -0.025em;
 
   --text-subsection: clamp(1.25rem, 1.17rem + 0.35vw, 1.5rem);
@@ -72,6 +72,17 @@
 
   --text-caption: 0.875rem;
   --text-caption--line-height: 1.5;
+
+  /* ---- Glass: only for controls that float over content ---- */
+  --color-glass: color-mix(in srgb, var(--color-white) 66%, transparent);
+  --color-glass-dark: color-mix(in srgb, var(--color-jet) 72%, transparent);
+  --color-glass-edge: color-mix(in srgb, var(--color-white) 85%, transparent);
+
+  /* ---- Corners ---- */
+  --radius-tile: clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem);
+
+  /* ---- Spring for CSS transitions (slight overshoot, then settles) ---- */
+  --ease-spring: linear(0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.047 24%, 1.053 27.5%, 1.041 33%, 1.008 46%, 0.998 58%, 1);
 
   /* ---- Line lengths ---- */
   --container-copy: 62ch;

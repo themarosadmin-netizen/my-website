@@ -5,9 +5,11 @@
  */
 interface Props {
   version: 'concept' | 'hook' | 'light' | 'scene' | 'ending';
+  /** Set this when the same version appears twice on a page. */
+  name?: string;
 }
 
-const { version } = Astro.props;
+const { version, name: instance = version } = Astro.props;
 
 // Brand tokens only, so the artwork follows the palette.
 const c = (token: string) => `var(--color-${token})`;
@@ -28,7 +30,7 @@ const placement = {
   ending: 'translate(90 236) scale(0.92)',
 }[version];
 
-const id = (name: string) => `${version}-${name}`;
+const id = (name: string) => `${instance}-${name}`;
 ---
 
 <svg viewBox="0 0 180 320" aria-hidden="true" class="block h-auto w-full font-display">

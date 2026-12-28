@@ -1,0 +1,75 @@
+---
+/** An ad frame with a glass magnifier that springs after the pointer. */
+import AdFrame from './AdFrame.astro';
+---
+
+<figure>
+  <div class="loupe-frame mx-auto max-w-xs" data-loupe-frame>
+    <div class="overflow-hidden rounded-[1.75rem]"><AdFrame version="light" name="loupe-base" /></div>
+    <div class="loupe" data-loupe hidden>
+      <div class="loupe-view" data-loupe-view><AdFrame version="light" name="loupe-view" /></div>
+    </div>
+  </div>
+  <figcaption class="type-caption mt-5 text-center">Illustration with an invented product, not client work.</figcaption>
+</figure>
+
+<script>
+  const frame = document.querySelector<HTMLElement>('[data-loupe-frame]')!;
+  const loupe = frame.querySelector<HTMLElement>('[data-loupe]')!;
+  const view = frame.querySelector<HTMLElement>('[data-loupe-view]')!;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const ZOOM = 2.2;
+
+  // Position as a share of the frame, resting on the product label.
+  const at = { x: 0.4, y: 0.66 };
+  const speed = { x: 0, y: 0 };
+  const target = { ...at };
+  let running = false;
+  let previous = 0;
+
+  loupe.hidden = false;
+  frame.style.cursor = 'none';
+
+  function render() {
+    const { offsetWidth: width, offsetHeight: height } = frame;
+    const radius = loupe.offsetWidth / 2;
+    const x = at.x * width;
+    const y = at.y * height;
+    loupe.style.transform = `translate(${x - radius}px, ${y - radius}px)`;
+    view.style.width = `${width * ZOOM}px`;
+    view.style.transform = `translate(${radius - x * ZOOM}px, ${radius - y * ZOOM}px)`;
+  }
+
+  function tick(now: number) {
+    let elapsed = Math.min((now - previous) / 1000, 0.05);
+    previous = now;
+    while (elapsed > 0) {
+      const dt = Math.min(elapsed, 0.004);
+      for (const axis of ['x', 'y'] as const) {
+        speed[axis] += (260 * (target[axis] - at[axis]) - 26 * speed[axis]) * dt;
+        at[axis] += speed[axis] * dt;
+      }
+      elapsed -= dt;
+    }
+    render();
+    const left = Math.hypot(target.x - at.x, target.y - at.y) + Math.hypot(speed.x, speed.y);
+    running = left > 0.001;
+    if (running) requestAnimationFrame(tick);
+  }
+
+  frame.addEventListener('pointermove', (event) => {
+    const box = frame.getBoundingClientRect();
+    target.x = Math.min(Math.max((event.clientX - box.left) / box.width, 0.08), 0.92);
+    target.y = Math.min(Math.max((event.clientY - box.top) / box.height, 0.05), 0.95);
+    if (reduced.matches) {
+      Object.assign(at, target);
+      render();
+    } else if (!running) {
+      running = true;
+      previous = performance.now();
+      requestAnimationFrame(tick);
+    }
+  });
+  addEventListener('resize', render);
+  render();
+</script>

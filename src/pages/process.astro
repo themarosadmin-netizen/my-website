@@ -1,6 +1,7 @@
 ---
 import BulletList from '../components/BulletList.astro';
 import ContactBand from '../components/ContactBand.astro';
+import StepArt from '../components/StepArt.astro';
 import { measures, processSteps } from '../data/content';
 import PageLayout from '../layouts/PageLayout.astro';
 ---
@@ -11,15 +12,16 @@ import PageLayout from '../layouts/PageLayout.astro';
   heading="From creative brief to production-ready assets"
   intro="A structured process designed to fit into your existing marketing workflow, with a clear output at every step."
 >
-  <ol class="shell divide-y divide-line py-8 md:py-16">
+  <ol class="shell space-y-16 py-14 md:space-y-20 md:py-24">
     {
       processSteps.map(({ title, body, output }, index) => (
-        <li class="grid gap-5 py-12 lg:grid-cols-[2fr_3fr] lg:gap-20 lg:py-16">
-          <h2 class="type-section">
-            {index + 1}. {title}
-          </h2>
+        <li class="grid items-center gap-7 md:grid-cols-2 md:gap-12 lg:gap-20">
+          <StepArt step={index} />
           <div class="max-w-copy type-lead">
-            <p>{body}</p>
+            <h2 class="type-section">
+              {index + 1}. {title}
+            </h2>
+            <p class="mt-4">{body}</p>
             <p class="mt-5 text-supporting">
               <strong class="font-strong text-heading">You get:</strong> {output}
             </p>
@@ -28,6 +30,7 @@ import PageLayout from '../layouts/PageLayout.astro';
       ))
     }
   </ol>
+  <p class="shell type-caption -mt-4 pb-14 md:-mt-10 md:pb-20">Illustrations with an invented product, not client work.</p>
 
   <section class="bg-surface-muted">
     <div class="shell section">

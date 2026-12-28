@@ -1,7 +1,10 @@
 ---
+import AdFrame from '../components/AdFrame.astro';
 import ContactBand from '../components/ContactBand.astro';
 import { differences } from '../data/content';
 import PageLayout from '../layouts/PageLayout.astro';
+
+const frames = ['hook', 'light', 'concept', 'scene', 'ending'] as const;
 ---
 
 <PageLayout
@@ -10,17 +13,29 @@ import PageLayout from '../layouts/PageLayout.astro';
   heading="A production company for brands that run on video ads"
   intro="D2C brands already have access to AI tools. What they lack is a dependable way to produce more ads without losing visual quality, brand consistency or control of costs."
 >
-  <section class="shell section grid gap-12 lg:grid-cols-[2fr_3fr] lg:gap-20">
-    <h2 class="type-section">Why Themaros exists</h2>
-    <div class="max-w-copy space-y-5">
-      <p>
-        Most AI video workflows focus on generating content. We focus on getting that content ready for commercial use.
-      </p>
-      <p>
-        We work with growth teams, founders and marketing leaders who need more creative output without building a large
-        in-house production team.
-      </p>
+  <section class="shell pt-10 pb-20 md:pt-14 md:pb-32">
+    <div class="tile bg-silver-soft">
+      <div class="about-frames" aria-hidden="true">
+        {
+          frames.map((version) => (
+            <div class="about-frame">
+              <AdFrame version={version} name={`about-${version}`} />
+            </div>
+          ))
+        }
+      </div>
+      <div class="glass relative m-3 -mt-28 rounded-[1.5rem] p-6 md:m-5 md:-mt-44 md:max-w-2xl md:p-10">
+        <h2 class="type-section">Why Themaros exists</h2>
+        <p class="mt-4 type-lead text-jet">
+          Most AI video workflows focus on generating content. We focus on getting that content ready for commercial use.
+        </p>
+        <p class="mt-4 text-jet">
+          We work with growth teams, founders and marketing leaders who need more creative output without building a large
+          in-house production team.
+        </p>
+      </div>
     </div>
+    <p class="type-caption mt-4">Illustrations with an invented product, not client work.</p>
   </section>
 
   <section class="bg-surface-muted">

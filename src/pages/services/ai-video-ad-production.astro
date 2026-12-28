@@ -1,4 +1,5 @@
 ---
+import Loupe from '../../components/Loupe.astro';
 import { problems, production } from '../../data/content';
 import ServiceLayout from '../../layouts/ServiceLayout.astro';
 
@@ -14,15 +15,16 @@ const quality = problems[0];
   includes={production.includes}
 >
   <section class="bg-surface-muted">
-    <div class="shell section grid gap-6 lg:grid-cols-[2fr_3fr] lg:gap-20">
-      <h2 class="max-w-[18ch] type-section">A generated video is not a finished ad</h2>
+    <div class="shell section grid items-center gap-14 lg:grid-cols-[3fr_2fr] lg:gap-20">
       <div>
-        <p class="max-w-copy">{quality.body}</p>
+        <h2 class="max-w-[18ch] type-section">A generated video is not a finished ad</h2>
+        <p class="mt-6 max-w-copy">{quality.body}</p>
         <p class="mt-5 max-w-copy">
           We agree on visual references and acceptance criteria before production, then check every file against them.
           We also tell you whether each file is native resolution or upscaled.
         </p>
       </div>
+      <Loupe />
     </div>
   </section>
 </ServiceLayout>

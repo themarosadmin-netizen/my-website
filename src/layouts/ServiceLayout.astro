@@ -2,7 +2,7 @@
 /** A single service: what is included, extra detail, then quality control. */
 import BulletList from '../components/BulletList.astro';
 import ContactBand from '../components/ContactBand.astro';
-import { qualityControl } from '../data/content';
+import QualityTile from '../components/QualityTile.astro';
 import { canContact, cta, site } from '../data/site';
 import PageLayout from './PageLayout.astro';
 
@@ -39,14 +39,8 @@ const structuredData = {
 
   <slot />
 
-  <section>
-    <div class="shell section grid gap-10 lg:grid-cols-[2fr_3fr] lg:gap-20">
-      <div>
-        <h2 class="type-section">{qualityControl.title}</h2>
-        <p class="mt-5 max-w-copy">{qualityControl.summary}</p>
-      </div>
-      <BulletList items={qualityControl.checks} class="type-lead" />
-    </div>
+  <section class="shell section">
+    <QualityTile heading="h2" />
   </section>
 
   <ContactBand />

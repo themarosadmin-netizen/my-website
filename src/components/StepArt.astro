@@ -1,0 +1,80 @@
+---
+/** The same ad at each stage of production: brief, references, batch, review, files. */
+import AdFrame from './AdFrame.astro';
+
+interface Props {
+  step: number;
+}
+
+const { step } = Astro.props;
+const background = ['bg-silver-faint', 'bg-silver-soft', 'bg-silver', 'bg-slate', 'bg-silver-soft'][step];
+const checks = ['Label accurate', 'Edges clean', 'Lighting consistent'];
+---
+
+<div class:list={['tile flex h-72 items-center justify-center gap-4 md:h-88', background]} aria-hidden="true">
+  {
+    step === 0 && (
+      <svg viewBox="0 0 180 320" class="h-4/5 fill-none stroke-slate stroke-2">
+        <rect x="2" y="2" width="176" height="316" rx="16" stroke-dasharray="7 6" />
+        <path d="M20 34H112M20 54H88" stroke-width="7" stroke-linecap="round" />
+        <path d="M79 126h22v24h-22zM81 150h18v8q24 4 24 22v78q0 8 -8 8H65q-8 0 -8 -8v-78q0 -18 24 -22z" />
+        <path d="M57 194h66v40H57z" class="stroke-coral" />
+        <path d="M4 266H176" stroke-dasharray="7 6" />
+      </svg>
+    )
+  }
+  {
+    step === 1 &&
+      (['concept', 'light'] as const).map((version, i) => (
+        <div class:list={['step-frame', i === 0 ? '-rotate-4' : 'rotate-4']}>
+          <AdFrame version={version} name={`step-1-${version}`} />
+        </div>
+      ))
+  }
+  {
+    step === 2 &&
+      (['hook', 'concept', 'scene', 'ending'] as const).map((version, i) => (
+        <div class:list={['step-frame', i > 0 && '-ml-24 md:-ml-20']}>
+          <AdFrame version={version} name={`step-2-${version}`} />
+        </div>
+      ))
+  }
+  {
+    step === 3 && (
+      <>
+        <div class="step-frame -ml-24">
+          <AdFrame version="concept" name="step-3" />
+        </div>
+        <ul class="glass absolute right-4 space-y-1.5 whitespace-nowrap md:right-auto md:left-1/2 rounded-[1.25rem] px-5 py-4 font-strong text-jet">
+          {checks.map((check) => (
+            <li class="flex items-center gap-2.5 text-caption">
+              <svg viewBox="0 0 16 16" class="size-4 fill-none stroke-jet stroke-2">
+                <path d="M2 8.5l4 4 8-9" />
+              </svg>
+              {check}
+            </li>
+          ))}
+        </ul>
+      </>
+    )
+  }
+  {
+    step === 4 && (
+      <>
+        <div class="step-frame w-[24%] max-w-28">
+          <AdFrame version="concept" name="step-4-tall" />
+        </div>
+        <div class="step-frame aspect-square w-[27%] max-w-36">
+          <div class="-mt-[42%]">
+            <AdFrame version="concept" name="step-4-square" />
+          </div>
+        </div>
+        <div class="step-frame aspect-video w-[33%] max-w-52">
+          <div class="-mt-[74%]">
+            <AdFrame version="concept" name="step-4-wide" />
+          </div>
+        </div>
+      </>
+    )
+  }
+</div>
