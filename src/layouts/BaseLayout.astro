@@ -9,6 +9,7 @@ interface Props {
   title: string;
   description: string;
   noindex?: boolean;
+  structuredData?: object;
 }
 ---
 
@@ -20,13 +21,13 @@ interface Props {
   <body class="flex min-h-dvh flex-col">
     <a
       href="#main"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-10 focus:bg-white focus:px-4 focus:py-2 focus:text-ink"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-20 focus:bg-surface focus:px-4 focus:py-2 focus:text-heading"
     >
       Skip to content
     </a>
     {
       site.isDraft && (
-        <p class="bg-marigold px-5 py-2 text-center text-sm font-medium text-ink">
+        <p class="type-caption bg-silver-soft px-5 py-2 text-center font-nav text-heading">
           Draft site. Text in [brackets] is placeholder content.
         </p>
       )

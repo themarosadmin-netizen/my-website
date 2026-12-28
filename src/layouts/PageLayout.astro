@@ -9,16 +9,17 @@ interface Props {
   heading: string;
   intro: string;
   noindex?: boolean;
+  structuredData?: object;
 }
 
-const { title, description, heading, intro, noindex } = Astro.props;
+const { heading, intro, ...page } = Astro.props;
 ---
 
-<BaseLayout title={title} description={description} noindex={noindex}>
-  <div class="bg-plum text-white">
-    <div class="shell pt-14 pb-16 md:pt-24 md:pb-20">
-      <h1 class="max-w-[18ch] text-display"><Text value={heading} /></h1>
-      <p class="mt-6 max-w-[55ch] text-lg text-lilac md:text-xl"><Text value={intro} /></p>
+<BaseLayout {...page}>
+  <div class="bg-surface-muted">
+    <div class="shell pt-16 pb-16 md:pt-28 md:pb-20">
+      <h1 class="max-w-[20ch] type-page"><Text value={heading} /></h1>
+      <p class="mt-7 max-w-copy type-lead"><Text value={intro} /></p>
       <slot name="actions" />
     </div>
   </div>

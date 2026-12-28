@@ -1,0 +1,31 @@
+---
+import VariationSheet from '../../components/VariationSheet.astro';
+import { variation } from '../../data/content';
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+---
+
+<ServiceLayout
+  title="Video Ad Variations at Scale"
+  description="Turn one winning video ad into many. New hooks, scenes, voiceovers, endings and formats for D2C performance teams, with human quality control."
+  heading="Turn one winning ad into your next round of tests"
+  intro="We take a winning concept or an approved creative direction and develop it into multiple versions, so you can keep testing without starting over."
+  serviceName={variation.title}
+  includes={variation.includes}
+>
+  <section class="bg-surface-muted">
+    <div class="shell section grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+      <div>
+        <h2 class="max-w-[16ch] type-section">Change one thing. Keep the brand.</h2>
+        <p class="mt-6 max-w-copy">
+          Each version can change the hook, light, scene or ending while the product stays the same. That makes it easier
+          to see which change made a difference in your testing.
+        </p>
+        <p class="mt-5 max-w-copy text-supporting">
+          How many versions a concept can support depends on your source material and creative brief. We agree on that
+          before production starts.
+        </p>
+      </div>
+      <VariationSheet />
+    </div>
+  </section>
+</ServiceLayout>

@@ -1,39 +1,42 @@
 ---
 import ContactBand from '../components/ContactBand.astro';
-import PhotoPlaceholder from '../components/PhotoPlaceholder.astro';
 import Text from '../components/Text.astro';
+import { differences } from '../data/content';
 import PageLayout from '../layouts/PageLayout.astro';
 
 const facts = [
   { label: 'Founded', value: '[Year]' },
   { label: 'Based in', value: '[City, country]' },
-  { label: 'We serve', value: '[Areas or industries]' },
+  { label: 'Led by', value: '[Founder name and role]' },
 ];
-
-const team = ['[Role]', '[Role]', '[Role]'];
 ---
 
 <PageLayout
   title="About"
-  description="[Placeholder: say who runs the business, where it is based and what it is known for.]"
-  heading="About Themaros"
-  intro="[One or two sentences on why the business exists.]"
+  description="Themaros is a specialist AI-powered creative production company for premium D2C brands that depend on video advertising."
+  heading="A production company for brands that run on video ads"
+  intro="D2C brands already have access to AI tools. What they lack is a dependable way to produce more ads without losing visual quality, brand consistency or control of costs."
 >
-  <section class="shell grid gap-12 py-20 md:grid-cols-[3fr_2fr] md:gap-20 md:py-28">
+  <section class="shell section grid gap-12 lg:grid-cols-[3fr_2fr] lg:gap-20">
     <div>
-      <h2 class="text-title">Our story</h2>
-      <div class="mt-6 max-w-prose space-y-5 text-lg leading-relaxed">
-        <p><Text value="[How the business started and the problem it set out to solve.]" /></p>
-        <p><Text value="[What has changed since then: projects, customers or milestones you can back up.]" /></p>
-        <p><Text value="[How you work today and what customers can expect.]" /></p>
+      <h2 class="type-section">Why Themaros exists</h2>
+      <div class="mt-6 max-w-copy space-y-5">
+        <p>
+          Most AI video workflows focus on generating content. We focus on getting that content ready for commercial use.
+        </p>
+        <p>
+          We work with growth teams, founders and marketing leaders who need more creative output without building a large
+          in-house production team.
+        </p>
+        <p><Text value="[Two or three sentences on who started Themaros and their production or advertising background.]" /></p>
       </div>
     </div>
-    <dl class="space-y-6 self-start bg-lilac p-8">
+    <dl class="space-y-6 self-start border-l-2 border-line pl-7">
       {
         facts.map(({ label, value }) => (
           <div>
-            <dt class="text-plum-soft">{label}</dt>
-            <dd class="mt-1 text-xl font-semibold">
+            <dt class="type-caption">{label}</dt>
+            <dd class="mt-1 type-subsection">
               <Text value={value} />
             </dd>
           </div>
@@ -42,23 +45,20 @@ const team = ['[Role]', '[Role]', '[Role]'];
     </dl>
   </section>
 
-  <section class="shell pb-24 md:pb-32">
-    <h2 class="text-title">Our team</h2>
-    <ul class="mt-10 grid gap-10 sm:grid-cols-3 sm:gap-8">
-      {
-        team.map((role) => (
-          <li>
-            <PhotoPlaceholder label="team member" class="aspect-[4/3] sm:aspect-[4/5]" />
-            <h3 class="mt-4 text-xl">
-              <Text value="[Name]" />
-            </h3>
-            <p>
-              <Text value={role} />
-            </p>
-          </li>
-        ))
-      }
-    </ul>
+  <section class="bg-surface-muted">
+    <div class="shell section">
+      <h2 class="type-section">How we think about production</h2>
+      <div class="mt-12 grid gap-x-16 gap-y-12 md:grid-cols-2">
+        {
+          differences.map(({ title, body }) => (
+            <div>
+              <h3 class="type-subsection">{title}</h3>
+              <p class="mt-3 max-w-copy text-supporting">{body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
   </section>
 
   <ContactBand />

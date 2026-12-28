@@ -1,30 +1,93 @@
 ---
-import PhotoPlaceholder from '../components/PhotoPlaceholder.astro';
+import BulletList from '../components/BulletList.astro';
 import Text from '../components/Text.astro';
-import { contactDetails } from '../data/site';
+import { site } from '../data/site';
 import PageLayout from '../layouts/PageLayout.astro';
+
+const canSend = site.inquiryEndpoint !== '';
+const spendRanges = ['Under $50K', '$50K–$150K', '$150K–$400K', 'Over $400K', 'Prefer not to say'];
+const agenda = [
+  'Your current production process',
+  'Your creative requirements and output volume',
+  'Where you could reduce production overhead',
+];
 ---
 
 <PageLayout
-  title="Contact"
-  description="[Placeholder: say how to get in touch and how soon to expect a reply.]"
-  heading="Contact us"
-  intro="[Say the best way to reach you, what to include, and how soon you reply.]"
+  title="Book a Creative Production Assessment"
+  description="Talk to Themaros about your D2C video ad production: your current process, creative requirements, output volume and production overhead."
+  heading="Book a Creative Production Assessment"
+  intro="Tell us about your brand and what your team needs to produce."
 >
-  {/* No form yet: it needs somewhere to send messages. See README.md. */}
-  <section class="shell grid gap-12 py-20 md:grid-cols-2 md:gap-20 md:py-28">
-    <dl class="space-y-8">
-      {
-        contactDetails.map(({ label, value }) => (
-          <div>
-            <dt class="text-plum-soft">{label}</dt>
-            <dd class="mt-1 text-2xl font-semibold tracking-tight">
-              <Text value={value} />
-            </dd>
-          </div>
-        ))
-      }
-    </dl>
-    <PhotoPlaceholder label="your premises, or a map of the area you cover" class="min-h-72" />
+  <section class="shell section grid gap-16 lg:grid-cols-[3fr_2fr] lg:gap-24">
+    <form method="post" action={canSend ? site.inquiryEndpoint : undefined} class="grid gap-6 sm:grid-cols-2">
+      <label class="font-nav">
+        Your name
+        <input class="field" type="text" name="name" autocomplete="name" required />
+      </label>
+      <label class="font-nav">
+        Work email
+        <input class="field" type="email" name="email" autocomplete="email" required />
+      </label>
+      <label class="font-nav">
+        Brand
+        <input class="field" type="text" name="brand" autocomplete="organization" required />
+      </label>
+      <label class="font-nav">
+        Website
+        <input class="field" type="text" name="website" autocomplete="url" inputmode="url" />
+      </label>
+      <label class="font-nav">
+        Monthly ad spend
+        <select class="field" name="ad_spend">
+          <option value="">Choose a range</option>
+          {spendRanges.map((range) => <option>{range}</option>)}
+        </select>
+      </label>
+      <label class="font-nav">
+        Videos you need each month
+        <input class="field" type="number" name="monthly_videos" min="1" inputmode="numeric" />
+      </label>
+      <label class="font-nav sm:col-span-2">
+        What are you trying to produce?
+        <textarea class="field" name="message" rows="5" required></textarea>
+      </label>
+      <div class="sm:col-span-2">
+        <button type="submit" class="button disabled:cursor-not-allowed disabled:opacity-60" disabled={!canSend}>
+          Send inquiry
+        </button>
+        {
+          !canSend && (
+            <p class="mt-4">
+              <Text value="[Form not connected yet: set inquiryEndpoint in src/data/site.ts.]" />
+            </p>
+          )
+        }
+        <p class="mt-4 text-supporting">
+          We use your details to reply to you. See our <a href="/privacy/" class="text-link">privacy policy</a>.
+        </p>
+      </div>
+    </form>
+
+    <div>
+      <h2 class="type-subsection">What we'll discuss</h2>
+      <BulletList items={agenda} class="mt-5" />
+
+      <h2 class="mt-12 type-subsection">Prefer to talk?</h2>
+      <p class="mt-4">
+        {
+          site.bookingUrl ? (
+            <a href={site.bookingUrl} class="text-link">
+              Book a call
+            </a>
+          ) : (
+            <Text value="[Book a call: add your scheduling link]" />
+          )
+        }
+      </p>
+      <p class="mt-3">
+        Email: <Text value={site.email} />
+      </p>
+    </div>
   </section>
 </PageLayout>

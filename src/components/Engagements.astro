@@ -1,0 +1,18 @@
+---
+import { engagements } from '../data/content';
+---
+
+<ul class="divide-y divide-line border-y border-line">
+  {
+    engagements.map(({ title, body, bestFor }) => (
+      <li class="grid gap-3 py-8 lg:grid-cols-[2fr_3fr_2fr] lg:gap-12">
+        <h3 class="type-subsection">{title}</h3>
+        <p class="text-supporting">{body}</p>
+        <p>
+          <strong class="block font-strong text-heading">Best for</strong>
+          {bestFor}
+        </p>
+      </li>
+    ))
+  }
+</ul>

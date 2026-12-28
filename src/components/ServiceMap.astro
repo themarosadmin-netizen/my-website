@@ -1,0 +1,25 @@
+---
+/** Two services side by side, both resting on the same quality control step. */
+import { production, qualityControl, variation } from '../data/content';
+---
+
+<div class="mt-12 grid gap-px bg-line md:grid-cols-2">
+  {
+    [production, variation].map((service) => (
+      <div class="flex flex-col items-start bg-surface-muted p-7 md:p-10">
+        <h3 class="type-subsection">{service.title}</h3>
+        <p class="mt-4 grow text-supporting">{service.summary}</p>
+        <a href={service.href} class="text-link mt-7">
+          See what's included<span class="sr-only"> in {service.title}</span>
+        </a>
+      </div>
+    ))
+  }
+  <div class="inverse p-7 md:col-span-2 md:p-10">
+    <h3 class="type-subsection">{qualityControl.title}</h3>
+    <p class="mt-4">{qualityControl.summary} We check:</p>
+    <ul class="mt-5 grid list-disc gap-x-10 gap-y-2 pl-5 sm:grid-cols-2 lg:grid-cols-3">
+      {qualityControl.checks.map((check) => <li>{check}</li>)}
+    </ul>
+  </div>
+</div>

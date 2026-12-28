@@ -1,0 +1,31 @@
+---
+/** One concept and four versions of it, shown as a contact sheet. */
+import AdFrame from './AdFrame.astro';
+
+const versions = [
+  { version: 'hook', label: 'New hook' },
+  { version: 'light', label: 'New light' },
+  { version: 'scene', label: 'New scene' },
+  { version: 'ending', label: 'New ending' },
+] as const;
+---
+
+<figure>
+  <ul class="grid grid-cols-4 gap-x-3 gap-y-4 sm:gap-x-4">
+    <li class="col-span-2 row-span-2">
+      <AdFrame version="concept" />
+      <p class="type-caption mt-2 font-strong text-heading">The concept</p>
+    </li>
+    {
+      versions.map(({ version, label }) => (
+        <li class="variation">
+          <AdFrame version={version} />
+          <p class="type-caption mt-2">{label}</p>
+        </li>
+      ))
+    }
+  </ul>
+  <figcaption class="type-caption mt-5">
+    Illustration with an invented product, not client work.
+  </figcaption>
+</figure>

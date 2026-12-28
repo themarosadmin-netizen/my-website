@@ -1,0 +1,72 @@
+---
+import BulletList from '../components/BulletList.astro';
+import ContactBand from '../components/ContactBand.astro';
+import { measures, processSteps } from '../data/content';
+import PageLayout from '../layouts/PageLayout.astro';
+---
+
+<PageLayout
+  title="AI Video Production Process and Human QA"
+  description="How Themaros takes D2C video ads from brief to approved files, with AI-assisted production and human editorial review before delivery."
+  heading="From creative brief to production-ready assets"
+  intro="A structured process designed to fit into your existing marketing workflow, with a clear output at every step."
+>
+  <ol class="shell divide-y divide-line py-8 md:py-16">
+    {
+      processSteps.map(({ title, body, output }, index) => (
+        <li class="grid gap-5 py-12 lg:grid-cols-[2fr_3fr] lg:gap-20 lg:py-16">
+          <h2 class="type-section">
+            {index + 1}. {title}
+          </h2>
+          <div class="max-w-copy type-lead">
+            <p>{body}</p>
+            <p class="mt-5 text-supporting">
+              <strong class="font-strong text-heading">You get:</strong> {output}
+            </p>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+
+  <section class="bg-surface-muted">
+    <div class="shell section">
+      <h2 class="type-section">Timeline</h2>
+      <dl class="mt-10 grid gap-10 md:grid-cols-2 md:gap-16">
+        <div>
+          <dt class="type-subsection">Initial pilot: 1–2 weeks</dt>
+          <dd class="mt-3 max-w-copy text-supporting">
+            Our proposed window. It depends on creative complexity, asset availability and revisions.
+          </dd>
+        </div>
+        <div>
+          <dt class="type-subsection">Ongoing production: weekly or monthly</dt>
+          <dd class="mt-3 max-w-copy text-supporting">
+            Recurring batches, with output and revision allowances agreed in advance.
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section>
+    <div class="shell section">
+      <h2 class="type-section">What we measure</h2>
+      <div class="mt-10 grid gap-12 md:grid-cols-2 md:gap-16">
+        {
+          measures.map(({ title, items }) => (
+            <div>
+              <h3 class="type-subsection">{title}</h3>
+              <BulletList items={items} class="mt-4" />
+            </div>
+          ))
+        }
+      </div>
+      <p class="mt-12 max-w-copy">
+        We do not guarantee advertising results. They also depend on your offer, audience, landing page and media buying.
+      </p>
+    </div>
+  </section>
+
+  <ContactBand />
+</PageLayout>

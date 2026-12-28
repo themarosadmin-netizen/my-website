@@ -1,0 +1,34 @@
+---
+import Text from '../components/Text.astro';
+import PageLayout from '../layouts/PageLayout.astro';
+
+const sections = [
+  { title: 'About these terms', body: '[Company details and what these terms cover: use of the website, client work, or both]' },
+  { title: 'Using this website', body: '[Permitted use, and ownership of the site content]' },
+  { title: 'Production services', body: '[How proposals, scope, revisions, approvals and payment are agreed]' },
+  { title: 'Ownership and usage rights', body: '[Rights in client materials, finished videos, AI-generated elements and licensed music]' },
+  { title: 'Advertising claims and results', body: '[Responsibility for claims, and no guarantee of advertising performance]' },
+  { title: 'Liability', body: '[Limits on liability, as allowed by law]' },
+  { title: 'Governing law', body: '[Country or state whose law applies]' },
+];
+---
+
+<PageLayout
+  title="Terms of Service"
+  description="The terms that apply to the Themaros website and services."
+  heading="Terms of service"
+  intro="[Outline only. Have a qualified adviser write or review this page before launch.]"
+>
+  <div class="shell space-y-12 py-16 md:py-20">
+    {
+      sections.map(({ title, body }) => (
+        <section class="max-w-copy">
+          <h2 class="type-subsection">{title}</h2>
+          <p class="mt-3">
+            <Text value={body} />
+          </p>
+        </section>
+      ))
+    }
+  </div>
+</PageLayout>

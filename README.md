@@ -18,11 +18,23 @@ Requires the Node version in `.nvmrc`.
 
 | Path | Contents |
 | --- | --- |
-| `src/data/site.ts` | Business name, navigation, services, contact details, draft switch |
+| `src/data/site.ts` | Business details, navigation, main call to action, form and booking settings, draft switch |
+| `src/data/content.ts` | Marketing copy: services, process, industries, FAQ |
 | `src/pages/` | One file per page |
 | `src/layouts/`, `src/components/` | Shared page structure |
-| `src/styles/global.css` | Colours, type sizes and shared styles |
+| `src/styles/tokens.css` | Design tokens: brand colours, colour roles, typefaces, weights, type scale |
+| `src/styles/global.css` | Shared styles built from the tokens: type styles, buttons, links, forms |
 | `public/` | Files copied as they are: icons, `robots.txt`, `_headers` |
+
+## Design system
+
+Change colours and type in `src/styles/tokens.css` only. Tailwind's default palette is removed, so classes such as `bg-blue-500` do not exist.
+
+- **Colours:** components use role names (`bg-surface`, `text-heading`, `text-supporting`, `border-line`, `bg-action`), not brand names. Add `class="inverse"` to a section to make it dark; the roles inside it adjust.
+- **Coral:** only for calls to action and active states. Put jet text on it, never white, and do not use it for text on white. Both fail contrast.
+- **Type:** Space Grotesk for headings and navigation, Inter for everything else. Use `type-hero`, `type-page`, `type-section`, `type-subsection`, `type-lead`, `type-caption` and `type-nav`.
+
+The favicon, touch icon, share image and `theme-color` tag cannot read the tokens. Update them by hand if the palette changes.
 
 ## Placeholder content
 
@@ -47,4 +59,12 @@ Only `dist/` should be published. If the output directory is left as the reposit
 
 ## Contact form
 
-There is no form yet, because a static site needs a service to receive messages. A Cloudflare Pages Function with an email provider is one option.
+The form on `/contact/` is ready, but its button stays disabled until something can receive the messages. A Cloudflare Pages Function with an email provider is one option. Once it works, set `inquiryEndpoint` in `src/data/site.ts`. Add spam protection, such as Cloudflare Turnstile, before launch.
+
+## Videos
+
+Put files in `public/videos/` and pass `src` and `poster` to `<VideoSlot>`. Cloudflare Pages limits each file to 25 MiB, so compress previews or host longer videos elsewhere. Another host must be added to `media-src` in `public/_headers`.
+
+## Claims
+
+Publish performance figures, client names and testimonials only when they can be backed up with project data.

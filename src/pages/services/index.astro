@@ -1,0 +1,55 @@
+---
+import BulletList from '../../components/BulletList.astro';
+import ContactBand from '../../components/ContactBand.astro';
+import Engagements from '../../components/Engagements.astro';
+import ServiceMap from '../../components/ServiceMap.astro';
+import { notIncluded, pricingFactors, youProvide } from '../../data/content';
+import { cta } from '../../data/site';
+import PageLayout from '../../layouts/PageLayout.astro';
+---
+
+<PageLayout
+  title="D2C Creative Production Services"
+  description="AI-assisted video ad production, creative variation and human editorial quality control for premium D2C brands. See what is included and how pricing works."
+  heading="A complete creative production pipeline"
+  intro="We combine AI-assisted generation, creative adaptation and human editorial quality control to turn concepts into production-ready ads. You get a repeatable production system, not access to a video generator."
+>
+  <section class="shell section">
+    <h2 class="max-w-[18ch] type-section">One production pipeline. Three capabilities.</h2>
+    <ServiceMap />
+  </section>
+
+  <section class="bg-surface-muted">
+    <div class="shell section grid gap-14 md:grid-cols-2 md:gap-16">
+      <div>
+        <h2 class="type-section">What you provide</h2>
+        <BulletList items={youProvide} class="mt-7" />
+      </div>
+      <div>
+        <h2 class="type-section">What's not included</h2>
+        <BulletList items={notIncluded} class="mt-7" />
+        <p class="mt-5 text-supporting">Unless we agree it with you separately.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="shell section">
+    <h2 class="mb-12 max-w-[20ch] type-section">Flexible production models. Predictable creative economics.</h2>
+    <Engagements />
+  </section>
+
+  <section id="pricing" class="bg-surface-muted">
+    <div class="shell section grid gap-12 lg:grid-cols-[2fr_3fr] lg:gap-20">
+      <div>
+        <h2 class="type-section">What affects pricing</h2>
+        <p class="mt-5 max-w-copy">
+          Tell us your creative volume and campaign requirements, and we'll send you a scoped proposal.
+        </p>
+        <a href={cta.href} class="button-secondary mt-7">Request a production estimate</a>
+      </div>
+      <BulletList items={pricingFactors} class="type-lead" />
+    </div>
+  </section>
+
+  <ContactBand />
+</PageLayout>

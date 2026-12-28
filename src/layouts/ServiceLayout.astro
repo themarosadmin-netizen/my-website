@@ -1,0 +1,51 @@
+---
+/** A single service: what is included, extra detail, then quality control. */
+import BulletList from '../components/BulletList.astro';
+import ContactBand from '../components/ContactBand.astro';
+import { qualityControl } from '../data/content';
+import { cta, site } from '../data/site';
+import PageLayout from './PageLayout.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  heading: string;
+  intro: string;
+  serviceName: string;
+  includes: string[];
+}
+
+const { serviceName, includes, ...page } = Astro.props;
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: serviceName,
+  description: page.description,
+  url: new URL(Astro.url.pathname, site.url).href,
+  provider: { '@type': 'Organization', name: site.name, url: site.url },
+};
+---
+
+<PageLayout {...page} structuredData={structuredData}>
+  <a slot="actions" href={cta.href} class="button mt-9">{cta.label}</a>
+
+  <section class="shell section grid gap-10 lg:grid-cols-[2fr_3fr] lg:gap-20">
+    <h2 class="type-section">What's included</h2>
+    <BulletList items={includes} class="type-lead" />
+  </section>
+
+  <slot />
+
+  <section>
+    <div class="shell section grid gap-10 lg:grid-cols-[2fr_3fr] lg:gap-20">
+      <div>
+        <h2 class="type-section">{qualityControl.title}</h2>
+        <p class="mt-5 max-w-copy">{qualityControl.summary}</p>
+      </div>
+      <BulletList items={qualityControl.checks} class="type-lead" />
+    </div>
+  </section>
+
+  <ContactBand />
+</PageLayout>

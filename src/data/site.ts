@@ -1,5 +1,5 @@
 /**
- * Shared site content.
+ * Business details and navigation.
  *
  * Text in [square brackets] is placeholder content. The <Text> component
  * highlights it on the page so nothing unfinished goes unnoticed.
@@ -14,39 +14,58 @@ export const site = {
    * not to index it. Set to false once all placeholder text is replaced.
    */
   isDraft: true,
+
+  /**
+   * Where the inquiry form sends its data (a POST endpoint on this domain,
+   * such as '/api/inquiry'). While empty, the form's button is disabled.
+   */
+  inquiryEndpoint: '',
+
+  /** Link to a scheduling page. While empty, the contact page shows a placeholder. */
+  bookingUrl: '',
+
+  email: '[Email address]',
+  legalName: '[Registered company name and address]',
+};
+
+export const cta = {
+  label: 'Book a Creative Production Assessment',
+  href: '/contact/',
 };
 
 export const navigation = [
-  { label: 'Home', href: '/' },
-  { label: 'About', href: '/about/' },
   { label: 'Services', href: '/services/' },
-  { label: 'Contact', href: '/contact/' },
+  { label: 'Industries', href: '/industries/' },
+  { label: 'Process', href: '/process/' },
+  { label: 'Work', href: '/work/' },
+  { label: 'FAQ', href: '/faq/' },
 ];
 
-export const services = [
+export const footerNavigation = [
   {
-    name: '[Service one]',
-    summary: '[One sentence on what the customer gets.]',
-    detail: '[Two or three sentences: how the work is done, what is included, and how long it usually takes.]',
-    audience: '[Who this is for]',
+    label: 'Services',
+    links: [
+      { label: 'All services', href: '/services/' },
+      { label: 'AI video ad production', href: '/services/ai-video-ad-production/' },
+      { label: 'Creative variation', href: '/services/creative-variation/' },
+      { label: 'Industries', href: '/industries/' },
+    ],
   },
   {
-    name: '[Service two]',
-    summary: '[One sentence on what the customer gets.]',
-    detail: '[Two or three sentences: how the work is done, what is included, and how long it usually takes.]',
-    audience: '[Who this is for]',
+    label: 'Company',
+    links: [
+      { label: 'About', href: '/about/' },
+      { label: 'Process', href: '/process/' },
+      { label: 'Work', href: '/work/' },
+      { label: 'FAQ', href: '/faq/' },
+      { label: 'Contact', href: '/contact/' },
+    ],
   },
   {
-    name: '[Service three]',
-    summary: '[One sentence on what the customer gets.]',
-    detail: '[Two or three sentences: how the work is done, what is included, and how long it usually takes.]',
-    audience: '[Who this is for]',
+    label: 'Legal',
+    links: [
+      { label: 'Privacy policy', href: '/privacy/' },
+      { label: 'Terms of service', href: '/terms/' },
+    ],
   },
-];
-
-export const contactDetails = [
-  { label: 'Email', value: '[Email address]' },
-  { label: 'Phone', value: '[Phone number]' },
-  { label: 'Address', value: '[Street, city, postcode, country]' },
-  { label: 'Hours', value: '[Opening days and times, with time zone]' },
 ];

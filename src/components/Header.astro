@@ -1,22 +1,23 @@
 ---
-import { navigation, site } from '../data/site';
+import { cta, navigation, site } from '../data/site';
 
 const path = Astro.url.pathname;
+const current = (href: string) => (path === href ? 'page' : path.startsWith(href) ? 'true' : undefined);
 ---
 
-<header class="bg-plum text-white">
-  <div class="shell flex items-center justify-between py-5">
-    <a href="/" class="text-2xl font-bold tracking-tight">{site.name}</a>
+<header class="sticky top-0 z-10 border-b border-line bg-surface">
+  <div class="shell flex items-center justify-between gap-4 py-3.5">
+    <a href="/" class="wordmark">{site.name}</a>
 
-    <nav aria-label="Main" class="hidden md:block">
+    <nav aria-label="Main" class="hidden lg:block">
       <ul class="flex gap-8">
         {
           navigation.map(({ label, href }) => (
             <li>
               <a
                 href={href}
-                aria-current={path === href ? 'page' : undefined}
-                class="block border-b-2 border-transparent py-2 font-medium hover:border-lilac-deep aria-[current=page]:border-marigold"
+                aria-current={current(href)}
+                class="type-nav block border-y-2 border-transparent py-2 text-heading hover:border-b-line aria-[current]:border-b-action"
               >
                 {label}
               </a>
@@ -26,29 +27,34 @@ const path = Astro.url.pathname;
       </ul>
     </nav>
 
-    {/* The popover API handles opening, Escape and outside clicks without JavaScript. */}
-    <button
-      type="button"
-      popovertarget="mobile-menu"
-      class="rounded-full border-2 border-lilac-deep px-5 py-2 font-semibold md:hidden"
-    >
-      Menu
-    </button>
+    <div class="flex items-center gap-3">
+      <a href={cta.href} class="button px-5 py-1.5">
+        Book<span class="max-sm:sr-only"> an assessment</span>
+      </a>
+      {/* The popover API handles opening, Escape and outside clicks without JavaScript. */}
+      <button
+        type="button"
+        popovertarget="mobile-menu"
+        class="button-outline px-4 py-1.5 lg:hidden"
+      >
+        Menu
+      </button>
+    </div>
   </div>
 
   <div
     id="mobile-menu"
     popover
-    class="fixed inset-x-0 top-0 bottom-auto m-0 w-full max-w-none bg-plum text-white backdrop:bg-ink/60 md:hidden"
+    class="fixed inset-x-0 top-0 bottom-auto m-0 max-h-dvh w-full max-w-none overflow-y-auto bg-surface text-body backdrop:bg-jet/70 lg:hidden"
   >
-    <div class="shell pt-5 pb-8">
+    <div class="shell pt-3.5 pb-8">
       <div class="flex items-center justify-between">
-        <span class="text-2xl font-bold tracking-tight">{site.name}</span>
+        <span class="wordmark">{site.name}</span>
         <button
           type="button"
           popovertarget="mobile-menu"
           popovertargetaction="hide"
-          class="rounded-full border-2 border-lilac-deep px-5 py-2 font-semibold"
+          class="button-outline px-4 py-1.5"
         >
           Close
         </button>
@@ -60,8 +66,8 @@ const path = Astro.url.pathname;
               <li>
                 <a
                   href={href}
-                  aria-current={path === href ? 'page' : undefined}
-                  class="block py-3 text-3xl font-semibold tracking-tight aria-[current=page]:text-marigold"
+                  aria-current={current(href)}
+                  class="type-section block py-2.5 text-heading underline-offset-8 decoration-action decoration-4 aria-[current]:underline"
                 >
                   {label}
                 </a>
@@ -69,6 +75,7 @@ const path = Astro.url.pathname;
             ))
           }
         </ul>
+        <a href={cta.href} class="button mt-6">{cta.label}</a>
       </nav>
     </div>
   </div>

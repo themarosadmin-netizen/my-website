@@ -1,0 +1,84 @@
+---
+import ContactBand from '../components/ContactBand.astro';
+import VideoSlot from '../components/VideoSlot.astro';
+import Text from '../components/Text.astro';
+import PageLayout from '../layouts/PageLayout.astro';
+
+const variationSlots = ['original concept', 'new hook', 'new scene', 'new ending'];
+
+// Publish only figures from completed projects.
+const efficiency = [
+  { label: 'Turnaround', value: '[Days from approved brief to delivery]' },
+  { label: 'Cost per finished video', value: '[Verified figure]' },
+  { label: 'Output', value: '[Videos delivered in the batch]' },
+];
+---
+
+<PageLayout
+  title="D2C Creative Production Work"
+  description="Examples of Themaros video ad production for D2C brands: visual fidelity, creative variation and before-and-after editorial review."
+  heading="Production quality should be demonstrated, not promised"
+  intro="Judge the work on the output. We publish case studies and performance claims only once we have verified project data."
+>
+  <section class="shell section grid gap-12 lg:grid-cols-[2fr_3fr] lg:gap-20">
+    <div>
+      <h2 class="type-section">Human editorial quality</h2>
+      <p class="mt-5 max-w-copy text-supporting">
+        The first AI output next to the reviewed and polished version of the same shot.
+      </p>
+    </div>
+    <div class="grid grid-cols-2 gap-4 sm:gap-6">
+      <div>
+        <VideoSlot label="initial AI output" />
+        <p class="mt-3 font-strong">Before editorial review</p>
+      </div>
+      <div>
+        <VideoSlot label="finished version of the same shot" />
+        <p class="mt-3 font-strong">After editorial review</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-surface-muted">
+    <div class="shell section">
+      <h2 class="type-section">Creative variation</h2>
+      <p class="mt-5 max-w-copy">One base concept, adapted into several versions.</p>
+      <div class="mt-12 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+        {variationSlots.map((label) => <VideoSlot label={label} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="shell section grid gap-12 lg:grid-cols-[2fr_3fr] lg:gap-20">
+    <div>
+      <h2 class="type-section">Visual fidelity</h2>
+      <p class="mt-5 max-w-copy text-supporting">
+        Lighting consistency, facial detail, product representation and final rendering quality.
+      </p>
+    </div>
+    <div class="grid grid-cols-2 gap-4 sm:gap-6">
+      <VideoSlot label="close-up of a face" />
+      <VideoSlot label="close-up of a product and its label" />
+    </div>
+  </section>
+
+  <section class="bg-surface-muted">
+    <div class="shell section">
+      <h2 class="type-section">Production efficiency</h2>
+      <dl class="mt-10 grid gap-10 md:grid-cols-3">
+        {
+          efficiency.map(({ label, value }) => (
+            <div>
+              <dt>{label}</dt>
+              <dd class="mt-2 type-subsection">
+                <Text value={value} />
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <ContactBand />
+</PageLayout>

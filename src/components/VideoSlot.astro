@@ -1,0 +1,32 @@
+---
+/**
+ * Shows a video, or a marked placeholder while `src` is empty.
+ * Put files in public/videos/. Only the poster loads until someone presses play.
+ */
+interface Props {
+  label: string;
+  src?: string;
+  poster?: string;
+  class?: string;
+}
+
+const { label, src, poster, class: className } = Astro.props;
+---
+
+{
+  src ? (
+    <video
+      src={src}
+      poster={poster}
+      controls
+      playsinline
+      preload="none"
+      aria-label={label}
+      class:list={['aspect-[9/16] w-full bg-jet object-cover', className]}
+    />
+  ) : (
+    <div class:list={['flex aspect-[9/16] items-end border-2 border-dashed border-control p-4', className]}>
+      <p class="font-nav">[Video: {label}]</p>
+    </div>
+  )
+}

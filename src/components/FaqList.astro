@@ -1,0 +1,22 @@
+---
+interface Props {
+  items: { question: string; answer: string }[];
+}
+---
+
+<div class="divide-y divide-line border-y border-line">
+  {
+    Astro.props.items.map(({ question, answer }) => (
+      <details class="group">
+        <summary class="flex cursor-pointer list-none items-start justify-between gap-6 py-5 font-display type-lead font-strong text-heading hover:text-supporting [&::-webkit-details-marker]:hidden">
+          {question}
+          <svg viewBox="0 0 20 20" aria-hidden="true" class="mt-1 size-5 shrink-0 stroke-supporting stroke-2">
+            <path d="M2 10h16" />
+            <path d="M10 2v16" class="group-open:hidden" />
+          </svg>
+        </summary>
+        <p class="max-w-copy pb-7 text-supporting">{answer}</p>
+      </details>
+    ))
+  }
+</div>

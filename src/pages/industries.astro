@@ -1,0 +1,48 @@
+---
+import BulletList from '../components/BulletList.astro';
+import ContactBand from '../components/ContactBand.astro';
+import { industries } from '../data/content';
+import PageLayout from '../layouts/PageLayout.astro';
+---
+
+<PageLayout
+  title="AI Video for Beauty, Fashion and Wellness Brands"
+  description="AI video production for D2C beauty, skincare, apparel, wellness, home goods and consumer electronics brands, with standards set for each category."
+  heading="Built around the realities of D2C advertising"
+  intro="Premium consumer brands have different creative requirements from generic content publishers. Our standards cover the details that matter in each category."
+>
+  <div class="shell divide-y divide-line py-8 md:py-16">
+    {
+      industries.map(({ id, title, summary, standards }) => (
+        <section id={id} class="grid gap-7 py-14 lg:grid-cols-2 lg:gap-20 lg:py-20">
+          <div>
+            <h2 class="type-section">{title}</h2>
+            <p class="mt-4 max-w-[44ch] type-lead text-supporting">{summary}</p>
+          </div>
+          <BulletList items={standards} class="type-lead" />
+        </section>
+      ))
+    }
+  </div>
+
+  <section class="bg-surface-muted">
+    <div class="shell section grid gap-10 lg:grid-cols-[2fr_3fr] lg:gap-20">
+      <h2 class="type-section">Production and brand governance</h2>
+      <div class="max-w-copy space-y-5">
+        <p>
+          We work from your approved brand assets and references, set review criteria with you and keep a human approval
+          step in every project.
+        </p>
+        <p>
+          We agree on confidentiality, access and retention for your assets, campaign information and brand materials.
+        </p>
+        <p>
+          Advertising claims, product representations, music licensing, usage rights and platform policies are all part
+          of the approval process.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <ContactBand />
+</PageLayout>

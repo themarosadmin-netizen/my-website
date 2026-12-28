@@ -1,64 +1,192 @@
 ---
 import ContactBand from '../components/ContactBand.astro';
-import PhotoPlaceholder from '../components/PhotoPlaceholder.astro';
-import Text from '../components/Text.astro';
-import { services } from '../data/site';
+import Engagements from '../components/Engagements.astro';
+import FaqList from '../components/FaqList.astro';
+import ServiceMap from '../components/ServiceMap.astro';
+import VariationSheet from '../components/VariationSheet.astro';
+import VideoSlot from '../components/VideoSlot.astro';
+import { differences, faqs, industries, outcomes, problems, processSteps } from '../data/content';
+import { cta } from '../data/site';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout
-  title="[what the business does]"
-  description="[Placeholder: describe the business, its main service and location in about 150 characters.]"
+  title="AI Video Ad Production for D2C Brands"
+  description="Scale premium D2C video ad production with AI-assisted workflows, human editorial quality control and high-fidelity creative variations."
 >
-  <section class="bg-plum text-white">
-    <div class="shell grid gap-12 pt-12 md:grid-cols-[3fr_2fr] md:gap-16 md:pt-20">
-      <div class="md:pb-24">
-        <h1 class="text-display">
-          <Text value="[Say what you do, and for whom, in one plain sentence.]" />
-        </h1>
-        <p class="mt-7 max-w-[50ch] text-lg text-lilac md:text-xl">
-          <Text value="[Add one or two sentences on the result customers get and why they choose you.]" />
-        </p>
-        <div class="mt-9 flex flex-wrap items-center gap-x-8 gap-y-5">
-          <a href="/contact/" class="button">Contact us</a>
-          <a href="/services/" class="text-link">See our services</a>
-        </div>
+  <section class="shell grid items-center gap-14 pt-12 pb-20 lg:grid-cols-[6fr_5fr] lg:gap-14 lg:pt-14 lg:pb-24">
+    <div>
+      <h1 class="type-hero">Creative production built for performance.</h1>
+      <p class="type-subsection mt-7 max-w-[34ch] text-subheading">
+        High-fidelity AI video production for premium D2C brands.
+      </p>
+      <p class="mt-5 max-w-[54ch] text-supporting">
+        We produce new video ads and variations of your proven winners, combining AI-powered workflows with human
+        editorial quality control. Your team gets a steady flow of on-brand creative without the overhead of
+        traditional production.
+      </p>
+      <div class="mt-9 flex flex-wrap items-center gap-x-8 gap-y-5">
+        <a href={cta.href} class="button">{cta.label}</a>
+        <a href="/process/" class="text-link">Explore our production process</a>
       </div>
-      <PhotoPlaceholder
-        label="your work, product or team"
-        class="-mb-12 aspect-[4/3] md:-mb-16 md:aspect-auto md:min-h-[26rem]"
-      />
+    </div>
+    <VariationSheet />
+  </section>
+
+  <section class="bg-surface-muted">
+    <div class="shell section">
+      <h2 class="max-w-[22ch] type-section">
+        Your ad performance depends on creative. Your production system can't keep up.
+      </h2>
+      <p class="mt-6 max-w-copy text-supporting">
+        Premium D2C brands invest heavily in Meta, TikTok and YouTube. Spending more on media doesn't fix the
+        production bottleneck behind it.
+      </p>
+      <div class="mt-14 grid gap-12 md:grid-cols-3 md:gap-10 lg:gap-16">
+        {
+          problems.map(({ title, body, need }) => (
+            <div>
+              <h3 class="type-subsection">{title}</h3>
+              <p class="mt-4">{body}</p>
+              <p class="mt-4 text-supporting">{need}</p>
+            </div>
+          ))
+        }
+      </div>
     </div>
   </section>
 
-  <section class="shell pt-28 pb-20 md:pt-36 md:pb-28">
-    <h2 class="text-title">What we do</h2>
-    <ul class="mt-10 divide-y-2 divide-lilac">
+  <section class="shell section">
+    <h2 class="max-w-[18ch] type-section">One production pipeline. Three capabilities.</h2>
+    <ServiceMap />
+    <a href="/services/" class="text-link mt-10 inline-block">See the full scope of our services</a>
+  </section>
+
+  <section class="bg-surface-muted">
+    <div class="shell section grid gap-12 lg:grid-cols-[2fr_3fr] lg:gap-20">
+      <div>
+        <h2 class="type-section">More creative throughput. Lower production overhead.</h2>
+        <p class="mt-6 max-w-copy">
+          Themaros is designed to improve the economics and speed of creative production. We track cost per finished
+          video, turnaround, variants per cycle and revision rate. When you share campaign data, we also look at how
+          each angle and variation performs.
+        </p>
+      </div>
+      <table class="w-full self-start text-left">
+        <thead>
+          <tr class="border-b-2 border-heading text-heading">
+            <th scope="col" class="py-3 pr-6 font-strong">What we work on</th>
+            <th scope="col" class="py-3 font-strong">What we aim for</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            outcomes.map(({ metric, aim }) => (
+              <tr class="border-b border-line align-top">
+                <th scope="row" class="py-4 pr-6 font-strong">
+                  {metric}
+                </th>
+                <td class="py-4">{aim}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="shell section">
+    <h2 class="type-section">
+      <span class="block">AI speed.</span>
+      <span class="block">Production discipline.</span>
+      <span class="block">Human judgment.</span>
+    </h2>
+    <div class="mt-14 grid gap-x-16 gap-y-12 md:grid-cols-2">
       {
-        services.map((service) => (
-          <li class="grid gap-2 py-7 md:grid-cols-[2fr_3fr] md:gap-16">
-            <h3 class="text-2xl tracking-tight">
-              <Text value={service.name} />
+        differences.map(({ title, body }) => (
+          <div>
+            <h3 class="type-subsection">{title}</h3>
+            <p class="mt-3 max-w-copy text-supporting">{body}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="inverse">
+    <div class="shell section grid gap-12 lg:grid-cols-[2fr_3fr] lg:gap-20">
+      <div>
+        <h2 class="type-section">See the difference in the output.</h2>
+        <p class="mt-6 max-w-copy">
+          Production quality should be demonstrated, not promised. Compare the first AI output with the version our
+          editor approved.
+        </p>
+        <a href="/work/" class="text-link mt-8 inline-block">See our work</a>
+      </div>
+      <div class="grid grid-cols-2 gap-4 sm:gap-6">
+        <div>
+          <VideoSlot label="initial AI output" />
+          <p class="mt-3 font-strong">Before editorial review</p>
+        </div>
+        <div>
+          <VideoSlot label="finished version of the same shot" />
+          <p class="mt-3 font-strong">After editorial review</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="shell section">
+    <h2 class="max-w-[20ch] type-section">From creative brief to production-ready assets.</h2>
+    <ol class="mt-14 grid gap-8 lg:grid-cols-5 lg:gap-6">
+      {
+        processSteps.map(({ title, output }, index) => (
+          <li class="border-t-2 border-heading pt-4">
+            <h3 class="type-subsection text-wrap">
+              {index + 1}. {title}
             </h3>
-            <p class="max-w-prose text-lg">
-              <Text value={service.summary} />
-            </p>
+            <p class="mt-2 text-supporting">{output}</p>
+          </li>
+        ))
+      }
+    </ol>
+    <a href="/process/" class="text-link mt-12 inline-block">Explore our production process</a>
+  </section>
+
+  <section class="shell pb-20 md:pb-32">
+    <h2 class="max-w-[20ch] type-section">Start with a pilot. Scale when it works.</h2>
+    <p class="mt-6 mb-12 max-w-copy text-supporting">
+      Begin with a defined brief and a small batch. Judge the quality, turnaround and fit with your workflow before you
+      commit to more.
+    </p>
+    <Engagements />
+    <a href="/services/#pricing" class="text-link mt-10 inline-block">See what affects pricing</a>
+  </section>
+
+  <section class="bg-surface-muted">
+    <div class="shell section grid gap-12 lg:grid-cols-[2fr_3fr] lg:gap-20">
+      <div>
+        <h2 class="type-section">Questions brands ask us</h2>
+        <a href="/faq/" class="text-link mt-8 inline-block">See all questions</a>
+      </div>
+      <FaqList items={faqs.filter((faq) => faq.featured)} />
+    </div>
+  </section>
+
+  <section class="shell section">
+    <h2 class="max-w-[20ch] type-section">Built around the realities of D2C advertising.</h2>
+    <ul class="mt-12 divide-y divide-line border-y border-line">
+      {
+        industries.map(({ id, title, summary }) => (
+          <li>
+            <a href={`/industries/#${id}`} class="group grid gap-2 py-7 md:grid-cols-2 md:gap-12">
+              <span class="type-subsection text-heading group-hover:text-supporting">{title}</span>
+              <span class="text-supporting">{summary}</span>
+            </a>
           </li>
         ))
       }
     </ul>
-    <a href="/services/" class="text-link mt-8 inline-block">See our services</a>
-  </section>
-
-  <section class="shell grid gap-10 pb-24 md:grid-cols-[2fr_3fr] md:gap-16 md:pb-32">
-    <PhotoPlaceholder label="the people behind the business" class="aspect-[4/3] md:aspect-square" />
-    <div class="self-center">
-      <h2 class="text-title">Who you will work with</h2>
-      <p class="mt-5 max-w-prose text-lg leading-relaxed">
-        <Text value="[Introduce the business in three or four sentences: who runs it, how long it has been going, and what it is known for.]" />
-      </p>
-      <a href="/about/" class="text-link mt-7 inline-block">About us</a>
-    </div>
   </section>
 
   <ContactBand />

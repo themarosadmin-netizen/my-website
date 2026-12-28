@@ -1,0 +1,96 @@
+/**
+ * Themaros design tokens. Change colours and type here, not in components.
+ *
+ * Components use the role tokens (surface, heading, action…), never the brand
+ * colours directly, so a role can be adjusted in one place.
+ */
+@theme static {
+  /* Removes Tailwind's default palette, so only the colours below exist. */
+  --color-*: initial;
+
+  /* ---- Official brand colours ---- */
+  --color-jet: #2d3142;
+  --color-slate: #4f5d75;
+  --color-silver: #bfc0c0;
+  --color-white: #ffffff;
+  --color-coral: #ef8354;
+
+  /* ---- Tints, mixed only from the brand colours ---- */
+  --color-silver-soft: color-mix(in srgb, var(--color-silver) 45%, var(--color-white));
+  --color-silver-faint: color-mix(in srgb, var(--color-silver) 16%, var(--color-white));
+  --color-coral-soft: color-mix(in srgb, var(--color-coral) 78%, var(--color-white));
+
+  /* ---- Colour roles (light sections; .inverse below remaps them) ---- */
+  --color-surface: var(--color-white);
+  --color-surface-muted: var(--color-silver-faint);
+  --color-heading: var(--color-jet);
+  --color-subheading: var(--color-slate);
+  --color-body: var(--color-jet);
+  --color-supporting: var(--color-slate);
+  --color-line: var(--color-silver-soft);
+  --color-control: var(--color-slate); /* Form and button outlines: 3:1 or better. */
+  --color-focus: var(--color-jet);
+
+  /* Coral is for calls to action and active states. It is too light for text
+     on white (2.6:1), and white text on it fails too, so labels are jet. */
+  --color-action: var(--color-coral);
+  --color-action-hover: var(--color-coral-soft);
+  --color-on-action: var(--color-jet);
+
+  /* ---- Typefaces ---- */
+  --font-display: 'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+
+  /* ---- Weights ---- */
+  --font-weight-body: 400;
+  --font-weight-nav: 500;
+  --font-weight-strong: 600;
+  --font-weight-hero: 700;
+
+  /* ---- Fluid type scale: phone size, growth, desktop size ---- */
+  --text-hero: clamp(2.5rem, 1.9rem + 2.6vw, 4rem);
+  --text-hero--line-height: 1.05;
+  --text-hero--letter-spacing: -0.035em;
+
+  --text-page: clamp(2.25rem, 1.85rem + 1.7vw, 3.25rem);
+  --text-page--line-height: 1.08;
+  --text-page--letter-spacing: -0.03em;
+
+  --text-section: clamp(1.75rem, 1.45rem + 1.3vw, 2.5rem);
+  --text-section--line-height: 1.15;
+  --text-section--letter-spacing: -0.025em;
+
+  --text-subsection: clamp(1.25rem, 1.17rem + 0.35vw, 1.5rem);
+  --text-subsection--line-height: 1.25;
+  --text-subsection--letter-spacing: -0.015em;
+
+  --text-lead: clamp(1.125rem, 1.07rem + 0.25vw, 1.25rem);
+  --text-lead--line-height: 1.6;
+
+  --text-base: clamp(1rem, 0.98rem + 0.1vw, 1.0625rem);
+  --text-base--line-height: 1.65;
+
+  --text-caption: 0.875rem;
+  --text-caption--line-height: 1.5;
+
+  /* ---- Line lengths ---- */
+  --container-copy: 62ch;
+}
+
+/** Dark sections: the same roles, remapped. Add class="inverse" to a section. */
+@layer components {
+  .inverse {
+    --color-surface: var(--color-jet);
+    --color-surface-muted: var(--color-jet);
+    --color-heading: var(--color-white);
+    --color-subheading: var(--color-white);
+    --color-body: var(--color-white);
+    --color-supporting: var(--color-silver);
+    --color-line: var(--color-slate);
+    --color-control: var(--color-silver);
+    --color-focus: var(--color-coral);
+
+    background-color: var(--color-surface);
+    color: var(--color-body);
+  }
+}
