@@ -4,9 +4,8 @@ import Engagements from '../components/Engagements.astro';
 import FaqList from '../components/FaqList.astro';
 import ServiceMap from '../components/ServiceMap.astro';
 import VariationSheet from '../components/VariationSheet.astro';
-import VideoSlot from '../components/VideoSlot.astro';
 import { differences, faqs, industries, outcomes, problems, processSteps } from '../data/content';
-import { cta } from '../data/site';
+import { canContact, cta } from '../data/site';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
@@ -26,7 +25,17 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         traditional production.
       </p>
       <div class="mt-9 flex flex-wrap items-center gap-x-8 gap-y-5">
-        <a href={cta.href} class="button">{cta.label}</a>
+        {
+          canContact ? (
+            <a href={cta.href} class="button">
+              {cta.label}
+            </a>
+          ) : (
+            <a href="/services/" class="button">
+              Explore our services
+            </a>
+          )
+        }
         <a href="/process/" class="text-link">Explore our production process</a>
       </div>
     </div>
@@ -110,29 +119,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           </div>
         ))
       }
-    </div>
-  </section>
-
-  <section class="inverse">
-    <div class="shell section grid gap-12 lg:grid-cols-[2fr_3fr] lg:gap-20">
-      <div>
-        <h2 class="type-section">See the difference in the output.</h2>
-        <p class="mt-6 max-w-copy">
-          Production quality should be demonstrated, not promised. Compare the first AI output with the version our
-          editor approved.
-        </p>
-        <a href="/work/" class="text-link mt-8 inline-block">See our work</a>
-      </div>
-      <div class="grid grid-cols-2 gap-4 sm:gap-6">
-        <div>
-          <VideoSlot label="initial AI output" />
-          <p class="mt-3 font-strong">Before editorial review</p>
-        </div>
-        <div>
-          <VideoSlot label="finished version of the same shot" />
-          <p class="mt-3 font-strong">After editorial review</p>
-        </div>
-      </div>
     </div>
   </section>
 

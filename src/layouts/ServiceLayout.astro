@@ -3,7 +3,7 @@
 import BulletList from '../components/BulletList.astro';
 import ContactBand from '../components/ContactBand.astro';
 import { qualityControl } from '../data/content';
-import { cta, site } from '../data/site';
+import { canContact, cta, site } from '../data/site';
 import PageLayout from './PageLayout.astro';
 
 interface Props {
@@ -28,7 +28,9 @@ const structuredData = {
 ---
 
 <PageLayout {...page} structuredData={structuredData}>
-  <a slot="actions" href={cta.href} class="button mt-9">{cta.label}</a>
+  <Fragment slot="actions">
+    {canContact && <a href={cta.href} class="button mt-9">{cta.label}</a>}
+  </Fragment>
 
   <section class="shell section grid gap-10 lg:grid-cols-[2fr_3fr] lg:gap-20">
     <h2 class="type-section">What's included</h2>

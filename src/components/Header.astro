@@ -1,5 +1,5 @@
 ---
-import { cta, navigation, site } from '../data/site';
+import { canContact, cta, navigation, site } from '../data/site';
 
 const path = Astro.url.pathname;
 const current = (href: string) => (path === href ? 'page' : path.startsWith(href) ? 'true' : undefined);
@@ -28,9 +28,13 @@ const current = (href: string) => (path === href ? 'page' : path.startsWith(href
     </nav>
 
     <div class="flex items-center gap-3">
-      <a href={cta.href} class="button px-5 py-1.5">
-        Book<span class="max-sm:sr-only"> an assessment</span>
-      </a>
+      {
+        canContact && (
+          <a href={cta.href} class="button px-5 py-1.5">
+            Book<span class="max-sm:sr-only"> an assessment</span>
+          </a>
+        )
+      }
       {/* The popover API handles opening, Escape and outside clicks without JavaScript. */}
       <button
         type="button"
@@ -75,7 +79,7 @@ const current = (href: string) => (path === href ? 'page' : path.startsWith(href
             ))
           }
         </ul>
-        <a href={cta.href} class="button mt-6">{cta.label}</a>
+        {canContact && <a href={cta.href} class="button mt-6">{cta.label}</a>}
       </nav>
     </div>
   </div>

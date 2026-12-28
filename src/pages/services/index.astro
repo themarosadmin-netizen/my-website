@@ -4,7 +4,7 @@ import ContactBand from '../../components/ContactBand.astro';
 import Engagements from '../../components/Engagements.astro';
 import ServiceMap from '../../components/ServiceMap.astro';
 import { notIncluded, pricingFactors, youProvide } from '../../data/content';
-import { cta } from '../../data/site';
+import { canContact, cta } from '../../data/site';
 import PageLayout from '../../layouts/PageLayout.astro';
 ---
 
@@ -43,9 +43,15 @@ import PageLayout from '../../layouts/PageLayout.astro';
       <div>
         <h2 class="type-section">What affects pricing</h2>
         <p class="mt-5 max-w-copy">
-          Tell us your creative volume and campaign requirements, and we'll send you a scoped proposal.
+          Every proposal is scoped to your creative volume and campaign requirements.
         </p>
-        <a href={cta.href} class="button-secondary mt-7">Request a production estimate</a>
+        {
+          canContact && (
+            <a href={cta.href} class="button-secondary mt-7">
+              Request a production estimate
+            </a>
+          )
+        }
       </div>
       <BulletList items={pricingFactors} class="type-lead" />
     </div>

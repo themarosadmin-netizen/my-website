@@ -13,7 +13,7 @@ export const site = {
    * While true, every page shows a draft notice and asks search engines
    * not to index it. Set to false once all placeholder text is replaced.
    */
-  isDraft: true,
+  isDraft: false,
 
   /**
    * Where the inquiry form sends its data (a POST endpoint on this domain,
@@ -24,9 +24,18 @@ export const site = {
   /** Link to a scheduling page. While empty, the contact page shows a placeholder. */
   bookingUrl: '',
 
-  email: '[Email address]',
-  legalName: '[Registered company name and address]',
+  /** Contact email. While empty, it is not shown. */
+  email: '',
+
+  /** Registered company name and address. While empty, the footer leaves it out. */
+  legalName: '',
 };
+
+/**
+ * True once there is a way to get in touch. Until then every booking button is
+ * hidden and the contact page is unpublished (see "Contact page" in README.md).
+ */
+export const canContact = [site.email, site.bookingUrl, site.inquiryEndpoint].some(Boolean);
 
 export const cta = {
   label: 'Book a Creative Production Assessment',
@@ -37,7 +46,6 @@ export const navigation = [
   { label: 'Services', href: '/services/' },
   { label: 'Industries', href: '/industries/' },
   { label: 'Process', href: '/process/' },
-  { label: 'Work', href: '/work/' },
   { label: 'FAQ', href: '/faq/' },
 ];
 
@@ -56,16 +64,14 @@ export const footerNavigation = [
     links: [
       { label: 'About', href: '/about/' },
       { label: 'Process', href: '/process/' },
-      { label: 'Work', href: '/work/' },
       { label: 'FAQ', href: '/faq/' },
-      { label: 'Contact', href: '/contact/' },
+      ...(canContact ? [{ label: 'Contact', href: '/contact/' }] : []),
     ],
   },
   {
     label: 'Legal',
     links: [
-      { label: 'Privacy policy', href: '/privacy/' },
-      { label: 'Terms of service', href: '/terms/' },
+      { label: 'Privacy notice', href: '/privacy/' },
     ],
   },
 ];

@@ -1,14 +1,7 @@
 ---
 import ContactBand from '../components/ContactBand.astro';
-import Text from '../components/Text.astro';
 import { differences } from '../data/content';
 import PageLayout from '../layouts/PageLayout.astro';
-
-const facts = [
-  { label: 'Founded', value: '[Year]' },
-  { label: 'Based in', value: '[City, country]' },
-  { label: 'Led by', value: '[Founder name and role]' },
-];
 ---
 
 <PageLayout
@@ -17,32 +10,17 @@ const facts = [
   heading="A production company for brands that run on video ads"
   intro="D2C brands already have access to AI tools. What they lack is a dependable way to produce more ads without losing visual quality, brand consistency or control of costs."
 >
-  <section class="shell section grid gap-12 lg:grid-cols-[3fr_2fr] lg:gap-20">
-    <div>
-      <h2 class="type-section">Why Themaros exists</h2>
-      <div class="mt-6 max-w-copy space-y-5">
-        <p>
-          Most AI video workflows focus on generating content. We focus on getting that content ready for commercial use.
-        </p>
-        <p>
-          We work with growth teams, founders and marketing leaders who need more creative output without building a large
-          in-house production team.
-        </p>
-        <p><Text value="[Two or three sentences on who started Themaros and their production or advertising background.]" /></p>
-      </div>
+  <section class="shell section grid gap-12 lg:grid-cols-[2fr_3fr] lg:gap-20">
+    <h2 class="type-section">Why Themaros exists</h2>
+    <div class="max-w-copy space-y-5">
+      <p>
+        Most AI video workflows focus on generating content. We focus on getting that content ready for commercial use.
+      </p>
+      <p>
+        We work with growth teams, founders and marketing leaders who need more creative output without building a large
+        in-house production team.
+      </p>
     </div>
-    <dl class="space-y-6 self-start border-l-2 border-line pl-7">
-      {
-        facts.map(({ label, value }) => (
-          <div>
-            <dt class="type-caption">{label}</dt>
-            <dd class="mt-1 type-subsection">
-              <Text value={value} />
-            </dd>
-          </div>
-        ))
-      }
-    </dl>
   </section>
 
   <section class="bg-surface-muted">

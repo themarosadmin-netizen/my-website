@@ -57,9 +57,15 @@ Cloudflare Pages builds from GitHub. The Pages project must use these settings *
 
 Only `dist/` should be published. If the output directory is left as the repository root, the site will not load and source files, including this one, will be public.
 
-## Contact form
+## Unpublished pages
 
-The form on `/contact/` is ready, but its button stays disabled until something can receive the messages. A Cloudflare Pages Function with an email provider is one option. Once it works, set `inquiryEndpoint` in `src/data/site.ts`. Add spam protection, such as Cloudflare Turnstile, before launch.
+Astro skips pages whose file name starts with `_`. `_work.astro`, `_terms.astro` and `_contact.astro` in `src/pages/` still contain placeholders. To publish one, replace its placeholders, remove the `_`, and link it in `src/data/site.ts`.
+
+## Contact page
+
+With no `email`, `bookingUrl` or `inquiryEndpoint` in `src/data/site.ts`, all booking buttons and the contact link are hidden. When you set one, finish `src/pages/_contact.astro` and rename it to `contact.astro` in the same change, or those buttons lead to a missing page. Update the privacy notice too if the site starts collecting personal information.
+
+The form is ready, but its button stays disabled until something can receive the messages. A Cloudflare Pages Function with an email provider is one option. Once it works, set `inquiryEndpoint` in `src/data/site.ts`. Add spam protection, such as Cloudflare Turnstile, before launch.
 
 ## Videos
 

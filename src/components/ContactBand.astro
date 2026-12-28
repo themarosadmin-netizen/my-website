@@ -1,16 +1,20 @@
 ---
-import { cta } from '../data/site';
+import { canContact, cta } from '../data/site';
 ---
 
-<section class="inverse">
-  <div class="shell grid items-end gap-10 py-20 md:grid-cols-[3fr_2fr] md:gap-16 md:py-28">
-    <h2 class="type-section">Your next winning creative shouldn't take another production cycle.</h2>
-    <div>
-      <p>
-        We'll look at your current production process, creative requirements and output volume, and where you could
-        reduce production overhead.
-      </p>
-      <a href={cta.href} class="button mt-7">{cta.label}</a>
-    </div>
-  </div>
-</section>
+{
+  canContact && (
+    <section class="inverse">
+      <div class="shell grid items-end gap-10 py-20 md:grid-cols-[3fr_2fr] md:gap-16 md:py-28">
+        <h2 class="type-section">Your next winning creative shouldn't take another production cycle.</h2>
+        <div>
+          <p>
+            We'll look at your current production process, creative requirements and output volume, and where you could
+            reduce production overhead.
+          </p>
+          <a href={cta.href} class="button mt-7">{cta.label}</a>
+        </div>
+      </div>
+    </section>
+  )
+}
