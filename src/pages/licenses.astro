@@ -1,0 +1,66 @@
+---
+import PolicySection from '../components/PolicySection.astro';
+import { buildTools, included } from '../data/licenses';
+import { formatDate } from '../data/trust';
+import PageLayout from '../layouts/PageLayout.astro';
+
+const groups = [
+  {
+    title: 'Included in this website',
+    intro: 'Your browser downloads code or files from these packages.',
+    packages: included,
+  },
+  {
+    title: 'Used to build it',
+    intro: 'We use these packages directly to produce the pages. They install further packages that are not listed here.',
+    packages: buildTools,
+  },
+];
+---
+
+<PageLayout
+  title="Open-Source Licenses"
+  description="Open-source software and fonts used in the Themaros website, with versions, copyright notices and full license texts."
+  heading="Open-source licenses"
+  intro={`This website is built with the work of others. Generated from the installed packages on ${formatDate(new Date())}.`}
+>
+  <div class="shell py-6 md:py-10">
+    {
+      groups.map(({ title, intro, packages }) => (
+        <PolicySection title={title}>
+          <p>{intro}</p>
+          <ul class="space-y-10 pt-3">
+            {packages.map((item) => (
+              <li>
+                <h3 class="type-subsection wrap-anywhere">
+                  {item.name} {item.version}
+                </h3>
+                {'use' in item && <p class="mt-2">{item.use}</p>}
+                <p class="mt-2 wrap-anywhere text-supporting">{item.copyright}</p>
+                <p class="mt-2">
+                  License:{' '}
+                  <a href={`https://spdx.org/licenses/${item.license}.html`} class="text-link">
+                    {item.license}
+                  </a>
+                  {' · '}
+                  <a href={item.homepage} class="text-link">
+                    Website<span class="sr-only"> of {item.name}</span>
+                  </a>
+                </p>
+                <details class="mt-3">
+                  <summary class="cursor-pointer font-strong text-heading">
+                    Full license text<span class="sr-only"> for {item.name}</span>
+                  </summary>
+                  <pre class="type-caption mt-4 font-sans wrap-anywhere whitespace-pre-wrap">{item.text}</pre>
+                </details>
+              </li>
+            ))}
+          </ul>
+        </PolicySection>
+      ))
+    }
+    <PolicySection title="What this list covers">
+      <p>Only this website. It does not cover the software or materials used to produce client videos.</p>
+    </PolicySection>
+  </div>
+</PageLayout>

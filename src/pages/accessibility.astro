@@ -1,0 +1,50 @@
+---
+import BulletList from '../components/BulletList.astro';
+import PolicySection from '../components/PolicySection.astro';
+import { formatDate, trustPages } from '../data/trust';
+import PageLayout from '../layouts/PageLayout.astro';
+
+// These are test results. Repeat the tests before changing the date.
+---
+
+<PageLayout
+  title="Accessibility"
+  description="The accessibility standard the Themaros website aims for, what we have tested, and what we have not."
+  heading="Accessibility"
+  intro={`We want everyone to be able to use this website. Last tested ${formatDate(trustPages.accessibility.updated)}.`}
+>
+  <div class="shell py-6 md:py-10">
+    <PolicySection title="Our target">
+      <p>We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at Level AA.</p>
+      <p>
+        <strong class="font-strong text-heading">We do not claim full conformance.</strong> Our tests so far found no
+        failures of that standard, but they do not cover all of it.
+      </p>
+    </PolicySection>
+    <PolicySection title="What we tested">
+      <p>We tested every page ourselves, in Chrome:</p>
+      <BulletList
+        items={[
+          'Automated checks with axe-core, at desktop and phone widths',
+          'Moving through each page with the Tab key, with a visible focus outline on every control',
+          'Opening and closing the mobile menu with the keyboard',
+          'Reading at a width of 320 pixels without scrolling sideways',
+          'Wider letter, word and line spacing, without cut-off text',
+        ]}
+      />
+    </PolicySection>
+    <PolicySection title="What we have not tested">
+      <BulletList
+        items={[
+          'Screen readers and other assistive technology',
+          'Use by people with disabilities',
+          'Color contrast of text inside illustrations and over artwork, which the automated checks could not measure',
+          'Browsers other than Chrome',
+        ]}
+      />
+    </PolicySection>
+    <PolicySection title="Known limitation">
+      <p>On very narrow screens, the home page scrolls sideways if you also increase letter and word spacing.</p>
+    </PolicySection>
+  </div>
+</PageLayout>

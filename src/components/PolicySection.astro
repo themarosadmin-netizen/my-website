@@ -1,0 +1,14 @@
+---
+/** One topic on a trust or policy page: heading on the left, text on the right. */
+interface Props {
+  title: string;
+  id?: string;
+}
+
+const { title, id } = Astro.props;
+---
+
+<section id={id} class="grid grid-cols-[minmax(0,1fr)] gap-5 border-t border-line py-10 md:py-14 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-20">
+  <h2 class="type-subsection">{title}</h2>
+  <div class="max-w-copy min-w-0 space-y-5"><slot /></div>
+</section>

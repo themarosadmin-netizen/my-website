@@ -47,6 +47,7 @@ export const navigation = [
   { label: 'Industries', href: '/industries/' },
   { label: 'Process', href: '/process/' },
   { label: 'FAQ', href: '/faq/' },
+  { label: 'Trust', href: '/trust/' },
 ];
 
 export const footerNavigation = [
@@ -69,9 +70,15 @@ export const footerNavigation = [
     ],
   },
   {
-    label: 'Legal',
+    label: 'Trust and legal',
     links: [
+      { label: 'Trust', href: '/trust/' },
+      { label: 'AI and human review', href: '/trust/ai-and-human-review/' },
+      { label: 'AI disclosure', href: '/trust/ai-disclosure/' },
+      { label: 'Accessibility', href: '/accessibility/' },
       { label: 'Privacy notice', href: '/privacy/' },
+      { label: 'Cookies', href: '/cookies/' },
+      { label: 'Licenses', href: '/licenses/' },
     ],
   },
 ];

@@ -20,6 +20,7 @@ Requires the Node version in `.nvmrc`.
 | --- | --- |
 | `src/data/site.ts` | Business details, navigation, main call to action, form and booking settings, draft switch |
 | `src/data/content.ts` | Marketing copy: services, process, industries, FAQ |
+| `src/data/trust.ts` | Trust and policy pages: titles, dates, and the list of what is not published yet |
 | `src/pages/` | One file per page |
 | `src/layouts/`, `src/components/` | Shared page structure |
 | `src/styles/tokens.css` | Design tokens: brand colours, colour roles, typefaces, weights, type scale |
@@ -72,6 +73,14 @@ The form is ready, but its button stays disabled until something can receive the
 ## Videos
 
 Put files in `public/videos/` and pass `src` and `poster` to `<VideoSlot>`. Cloudflare Pages limits each file to 25 MiB, so compress previews or host longer videos elsewhere. Another host must be added to `media-src` in `public/_headers`.
+
+## Trust pages
+
+- **Dates:** change `updated` in `src/data/trust.ts` only after rereading the whole page against how things work today. For the accessibility page, repeat the tests first.
+- **Not published yet:** when you publish something on the `notPublished` list, remove it from the list in the same change.
+- **Licenses:** versions, copyright notices and texts are read from `node_modules` on every build. If you add a package that sends code or files to the browser, add it to `included` in `src/data/licenses.ts`.
+- **Cookies:** the page says there are no cookies or trackers. Keep Cloudflare Web Analytics off, and update the page and the privacy notice before adding any tracker or embed.
+- **AI tools:** `/llms.txt` is generated from the same data as the pages.
 
 ## Claims
 
