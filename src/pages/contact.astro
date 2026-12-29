@@ -1,0 +1,120 @@
+---
+import BulletList from '../components/BulletList.astro';
+import { cta, site } from '../data/site';
+import PageLayout from '../layouts/PageLayout.astro';
+
+const canSend = site.inquiryEndpoint !== '';
+const spendRanges = ['Under $50K', '$50K–$150K', '$150K–$400K', 'Over $400K', 'Prefer not to say'];
+const helpful = [
+  'Your brand and website',
+  'What you want to produce, and roughly how many videos a month',
+  'Where the ads will run',
+  'Any existing ads you want to build on',
+];
+const agenda = [
+  'Your current production process',
+  'Your creative requirements and output volume',
+  'Where you could reduce production overhead',
+];
+---
+
+<PageLayout
+  title="Book a Creative Production Assessment"
+  description="Talk to Themaros about your D2C video ad production: your current process, creative requirements, output volume and production overhead."
+  heading="Book a Creative Production Assessment"
+  intro="Tell us about your brand and what your team needs to produce."
+>
+  <section class="shell section grid gap-16 lg:grid-cols-[3fr_2fr] lg:gap-24">
+    {
+      canSend ? (
+        <form method="post" action={site.inquiryEndpoint} class="grid gap-6 sm:grid-cols-2">
+          <label class="font-nav">
+            Your name
+            <input class="field" type="text" name="name" autocomplete="name" required />
+          </label>
+          <label class="font-nav">
+            Work email
+            <input class="field" type="email" name="email" autocomplete="email" required />
+          </label>
+          <label class="font-nav">
+            Brand
+            <input class="field" type="text" name="brand" autocomplete="organization" required />
+          </label>
+          <label class="font-nav">
+            Website
+            <input class="field" type="text" name="website" autocomplete="url" inputmode="url" />
+          </label>
+          <label class="font-nav">
+            Monthly ad spend
+            <select class="field" name="ad_spend">
+              <option value="">Choose a range</option>
+              {spendRanges.map((range) => <option>{range}</option>)}
+            </select>
+          </label>
+          <label class="font-nav">
+            Videos you need each month
+            <input class="field" type="number" name="monthly_videos" min="1" inputmode="numeric" />
+          </label>
+          <label class="font-nav sm:col-span-2">
+            What are you trying to produce?
+            <textarea class="field" name="message" rows="5" required></textarea>
+          </label>
+          <div class="sm:col-span-2">
+            <button type="submit" class="button">
+              Send inquiry
+            </button>
+            <p class="mt-4 text-supporting">
+              We use your details to reply to you. See our <a href="/privacy/" class="text-link">privacy notice</a>.
+            </p>
+          </div>
+        </form>
+      ) : (
+        <div>
+          <h2 class="type-section">Email us</h2>
+          <p class="mt-6 type-lead">
+            <a href={`mailto:${site.email}?subject=${encodeURIComponent(cta.label)}`} class="text-link wrap-anywhere">
+              {site.email}
+            </a>
+          </p>
+          <p class="mt-8">It helps to include:</p>
+          <BulletList items={helpful} class="mt-4" />
+          <p class="mt-8 max-w-copy text-supporting">
+            We use your details to reply to you. See our{' '}
+            <a href="/privacy/" class="text-link">
+              privacy notice
+            </a>
+            .
+          </p>
+        </div>
+      )
+    }
+
+    <div>
+      <h2 class="type-subsection">What we'll discuss</h2>
+      <BulletList items={agenda} class="mt-5" />
+
+      {
+        site.bookingUrl && (
+          <>
+            <h2 class="mt-12 type-subsection">Prefer to talk?</h2>
+            <p class="mt-4">
+              <a href={site.bookingUrl} class="text-link">
+                Book a call
+              </a>
+            </p>
+          </>
+        )
+      }
+      {
+        canSend && site.email && (
+          <p class="mt-12">
+            Email:{' '}
+            <a href={`mailto:${site.email}`} class="text-link wrap-anywhere">
+              {site.email}
+            </a>
+          </p>
+        )
+      }
+    </div>
+  </section>
+</PageLayout>

@@ -1,7 +1,9 @@
 ---
 import displayFont from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
 import bodyFont from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import { production, qualityControl, variation } from '../data/content';
 import { site } from '../data/site';
+import { trustPages } from '../data/trust';
 
 interface Props {
   title: string;
@@ -23,6 +25,17 @@ const organization = {
   name: site.name,
   url: site.url,
   description: 'High-fidelity AI video ad production for premium D2C brands.',
+  ...(site.email && { email: site.email }),
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Services',
+    itemListElement: [production, variation, { ...qualityControl, href: trustPages.review.href }].map(
+      ({ title, summary, href }) => ({
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name: title, description: summary, url: new URL(href, site.url).href },
+      }),
+    ),
+  },
 };
 
 const graphs = [organization, ...(structuredData ? [structuredData] : [])];

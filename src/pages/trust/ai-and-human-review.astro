@@ -1,0 +1,55 @@
+---
+import BulletList from '../../components/BulletList.astro';
+import PolicySection from '../../components/PolicySection.astro';
+import { notIncluded, qualityControl, youProvide } from '../../data/content';
+import { formatDate, trustPages } from '../../data/trust';
+import PageLayout from '../../layouts/PageLayout.astro';
+---
+
+<PageLayout
+  title="AI and Human Review"
+  description="What AI does in Themaros video production, what a human editor checks before delivery, and what remains the client's responsibility."
+  heading="AI makes the material. A person reviews it."
+  intro={`Who does what in a Themaros project, and the limits of our review. Last updated ${formatDate(trustPages.review.updated)}.`}
+>
+  <div class="shell py-6 md:py-10">
+    <PolicySection title="What AI does">
+      <p>
+        We use AI-assisted workflows to generate scenes, video assets and creative variations. Expect the videos we
+        deliver to contain AI-generated or AI-altered material.
+      </p>
+      <p>AI output is not treated as a finished deliverable.</p>
+    </PolicySection>
+
+    <PolicySection title="What a human editor checks">
+      <p>{qualityControl.summary} The editor refines and checks each one for:</p>
+      <BulletList items={qualityControl.checks} />
+      <p>The standards are the visual references and acceptance criteria we agree with you before production.</p>
+    </PolicySection>
+
+    <PolicySection title="What stays with you">
+      <p>You provide:</p>
+      <BulletList items={youProvide} />
+      <p>
+        You also decide where and how the ads run. Unless we agree it separately, our work does not include:
+      </p>
+      <BulletList items={notIncluded} />
+    </PolicySection>
+
+    <PolicySection title="Limits of our review">
+      <BulletList
+        items={[
+          'Review reduces visual errors. It cannot guarantee that none remain, so check the files before you publish them.',
+          'Editorial review is not legal advice or legal clearance of an ad.',
+          'Review does not predict or guarantee advertising results.',
+        ]}
+      />
+      <p>
+        AI-made ads may also need a disclosure when they run. See <a
+          href={trustPages.advertising.href}
+          class="text-link">AI disclosure in advertising</a
+        >.
+      </p>
+    </PolicySection>
+  </div>
+</PageLayout>

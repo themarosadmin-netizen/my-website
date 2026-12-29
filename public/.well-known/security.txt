@@ -1,0 +1,6 @@
+# Before Expires passes, check that the contact is still monitored and set a new date less than a year ahead.
+Contact: mailto:themarosadmin@gmail.com
+Expires: 2027-12-01T00:00:00Z
+Preferred-Languages: en
+Canonical: https://themaros.com/.well-known/security.txt
+Policy: https://themaros.com/trust/#report-a-vulnerability

@@ -17,15 +17,15 @@ export const site = {
 
   /**
    * Where the inquiry form sends its data (a POST endpoint on this domain,
-   * such as '/api/inquiry'). While empty, the form's button is disabled.
+   * such as '/api/inquiry'). While empty, the contact page shows the email instead of the form.
    */
   inquiryEndpoint: '',
 
-  /** Link to a scheduling page. While empty, the contact page shows a placeholder. */
+  /** Link to a scheduling page. While empty, it is not shown. */
   bookingUrl: '',
 
-  /** Contact email. While empty, it is not shown. */
-  email: '',
+  /** Public contact email. Also in public/.well-known/security.txt: change both. */
+  email: 'themarosadmin@gmail.com',
 
   /** Registered company name and address. While empty, the footer leaves it out. */
   legalName: '',
@@ -47,6 +47,7 @@ export const navigation = [
   { label: 'Industries', href: '/industries/' },
   { label: 'Process', href: '/process/' },
   { label: 'FAQ', href: '/faq/' },
+  { label: 'Trust', href: '/trust/' },
 ];
 
 export const footerNavigation = [
@@ -69,9 +70,15 @@ export const footerNavigation = [
     ],
   },
   {
-    label: 'Legal',
+    label: 'Trust and legal',
     links: [
+      { label: 'Trust', href: '/trust/' },
+      { label: 'AI and human review', href: '/trust/ai-and-human-review/' },
+      { label: 'AI disclosure', href: '/trust/ai-disclosure/' },
+      { label: 'Accessibility', href: '/accessibility/' },
       { label: 'Privacy notice', href: '/privacy/' },
+      { label: 'Cookies', href: '/cookies/' },
+      { label: 'Licenses', href: '/licenses/' },
     ],
   },
 ];

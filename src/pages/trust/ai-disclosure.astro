@@ -1,0 +1,87 @@
+---
+import BulletList from '../../components/BulletList.astro';
+import PolicySection from '../../components/PolicySection.astro';
+import { formatDate, trustPages } from '../../data/trust';
+import PageLayout from '../../layouts/PageLayout.astro';
+---
+
+<PageLayout
+  title="AI Disclosure in Advertising"
+  description="When AI-generated video ads need a disclosure in the EU, the UK and New York, and what to settle before production starts."
+  heading="When an AI-made ad needs to say so"
+  intro={`The rules differ between the EU, the UK and New York. This is a general summary, not legal advice. Last updated ${formatDate(trustPages.advertising.updated)}.`}
+>
+  <div class="shell py-6 md:py-10">
+    <PolicySection title="European Union" id="eu">
+      <p>
+        Article 50 of the EU AI Act has applied since 2 August 2026. Two of its duties matter most for video ads:
+      </p>
+      <BulletList
+        items={[
+          'Deepfakes: whoever uses an AI system to make one must disclose that the content was artificially generated or manipulated. A deepfake is image, audio or video that resembles existing people, objects, places or events and would falsely appear authentic.',
+          'Marking: providers of AI systems that generate video, images or audio must mark the output in a machine-readable way. There are exceptions, such as tools that only assist with standard editing.',
+        ]}
+      />
+      <p>
+        The disclosure must be clear and must reach viewers no later than when they first see the content. For evidently
+        artistic, creative or fictional work, it can be made in a way that does not spoil the work.
+      </p>
+      <p>
+        A realistic product demonstration can raise this question as well as a realistic person. Who has to make the
+        disclosure depends on each party's role.
+      </p>
+      <p>
+        <a href="https://artificialintelligenceact.eu/article/50/" class="text-link">Read Article 50</a>
+      </p>
+    </PolicySection>
+
+    <PolicySection title="United Kingdom" id="uk">
+      <p>
+        The UK advertising codes have no blanket duty to disclose AI. The Advertising Standards Authority suggests asking
+        whether the audience is likely to be misled if the use of AI is not disclosed, and whether a disclosure would
+        clarify the ad's message or contradict it.
+      </p>
+      <p>
+        <strong class="font-strong text-heading">An AI label does not fix a misleading ad.</strong> If an AI-made image
+        exaggerates what a product does, saying that AI was used does not make the claim acceptable.
+      </p>
+      <p>
+        <a
+          href="https://www.asa.org.uk/news/disclosure-of-ai-in-advertising-striking-the-balance-between-creativity-and-responsibility.html"
+          class="text-link">Read the ASA's guidance</a
+        >
+      </p>
+    </PolicySection>
+
+    <PolicySection title="New York" id="new-york">
+      <p>
+        Since June 2026, New York has required a conspicuous disclosure in ads that contain a synthetic performer, when
+        the business making the ad knows one is in it. A synthetic performer is a digitally created figure meant to look
+        like a human performer, but not recognizable as a real, identifiable person.
+      </p>
+      <p>
+        Exceptions include audio-only ads, the use of AI only to translate a human performer's words, and some ads for
+        films, series and games.
+      </p>
+      <p>
+        <a href="https://www.nysenate.gov/legislation/bills/2025/S8420A" class="text-link">Read the New York law</a>
+      </p>
+      <p>Other US states and federal advertising rules are not covered on this page.</p>
+    </PolicySection>
+
+    <PolicySection title="Settle this before production">
+      <p>These questions belong in the creative brief, because the answers can change the concept:</p>
+      <BulletList
+        items={[
+          'Where will the ad run?',
+          'Will it show a realistic person who does not exist, or an altered version of someone who does?',
+          'Could viewers take an AI-made product demonstration for real footage?',
+          'Is there evidence for every product claim, including claims made only by the visuals?',
+          'Who adds the disclosure, where does it appear, and who approves it?',
+          'Does the advertising platform have its own AI labeling rules?',
+        ]}
+      />
+      <p>Ask a lawyer to confirm the answer for your campaign.</p>
+    </PolicySection>
+  </div>
+</PageLayout>

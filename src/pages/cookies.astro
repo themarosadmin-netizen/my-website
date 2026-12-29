@@ -1,0 +1,44 @@
+---
+import BulletList from '../components/BulletList.astro';
+import PolicySection from '../components/PolicySection.astro';
+import { formatDate, trustPages } from '../data/trust';
+import PageLayout from '../layouts/PageLayout.astro';
+
+// Describes the site as it is now. Before adding analytics, an embed or any
+// other non-essential storage, add a consent step and update this page.
+---
+
+<PageLayout
+  title="Cookies"
+  description="The Themaros website sets no cookies and uses no analytics or advertising trackers."
+  heading="No cookies, no trackers"
+  intro={`This statement covers the themaros.com website. Last updated ${formatDate(trustPages.cookies.updated)}.`}
+>
+  <div class="shell py-6 md:py-10">
+    <PolicySection title="What we don't use">
+      <BulletList
+        items={[
+          'Cookies, or similar storage in your browser',
+          'Analytics',
+          'Advertising or social media trackers',
+          'Fonts, scripts or videos loaded from other companies',
+        ]}
+      />
+    </PolicySection>
+    <PolicySection title="Why there is no cookie banner">
+      <p>A banner asks for your consent. We have nothing here that needs it.</p>
+    </PolicySection>
+    <PolicySection title="Our hosting provider">
+      <p>
+        Cloudflare delivers this website. It asks browsers that support the feature to report failed connections to it,
+        and your browser may remember that instruction for up to a week.
+      </p>
+      <p>See the <a href="/privacy/" class="text-link">privacy notice</a> for what else Cloudflare processes.</p>
+    </PolicySection>
+    <PolicySection title="If this changes">
+      <p>
+        We will update this page before adding cookies. Any that are not essential will stay off until you agree to them.
+      </p>
+    </PolicySection>
+  </div>
+</PageLayout>
