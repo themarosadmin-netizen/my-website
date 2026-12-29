@@ -1,0 +1,72 @@
+---
+import BulletList from '../components/BulletList.astro';
+import ContactBand from '../components/ContactBand.astro';
+import Engagements from '../components/Engagements.astro';
+import { formatPrice, lowestAdPrice, prices, pricingFactors, volumeMinimum } from '../data/content';
+import { canContact, cta } from '../data/site';
+import PageLayout from '../layouts/PageLayout.astro';
+---
+
+<PageLayout
+  title="AI Video Ad Pricing"
+  description={`Prices per finished AI video ad and variation for D2C brands. New video ads from ${formatPrice(lowestAdPrice)}, each reviewed by a human editor.`}
+  heading="Pricing per finished asset"
+  intro={`Pay for finished, human-reviewed video. New ads cost as low as ${formatPrice(lowestAdPrice)} each, and variations of an approved ad cost less.`}
+>
+  <section class="shell section">
+    <h2 class="type-section">Price list</h2>
+    <table class="mt-10 w-full text-left">
+      <caption class="sr-only">Price per finished asset, in US dollars</caption>
+      <thead>
+        <tr class="border-b-2 border-heading align-bottom text-heading">
+          <th scope="col" class="py-3 pr-4 font-strong">Asset</th>
+          <th scope="col" class="py-3 pr-4 font-strong max-md:hidden">What you get</th>
+          <th scope="col" class="py-3 pr-4 text-right font-strong">List price</th>
+          <th scope="col" class="py-3 text-right font-strong">As low as</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          prices.map(({ asset, detail, list, from }) => (
+            <tr class="border-b border-line align-top">
+              <th scope="row" class="py-4 pr-4 font-strong text-heading">
+                {asset}
+                <span class="type-caption mt-1 block font-body md:hidden">{detail}</span>
+              </th>
+              <td class="py-4 pr-4 text-supporting max-md:hidden">{detail}</td>
+              <td class="py-4 pr-4 text-right whitespace-nowrap tabular-nums">{formatPrice(list)}</td>
+              <td class="py-4 text-right font-strong whitespace-nowrap text-heading tabular-nums">{formatPrice(from)}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+    <p class="type-caption mt-5 max-w-copy">
+      Prices are in US dollars. List price applies to one-off orders. The lowest price applies to recurring production
+      of {volumeMinimum} or more finished assets a month.
+    </p>
+    <div class="mt-9 flex flex-wrap items-center gap-x-8 gap-y-5">
+      {canContact && <a href={cta.href} class="button">Request a production estimate</a>}
+      <a href="/services/" class="text-link">See what each service includes</a>
+    </div>
+  </section>
+
+  <section class="bg-surface-muted">
+    <div class="shell section grid gap-12 lg:grid-cols-[2fr_3fr] lg:gap-20">
+      <div>
+        <h2 class="type-section">What affects your price</h2>
+        <p class="mt-5 max-w-copy">
+          The list is a starting point. Every proposal is scoped to your creative volume and campaign requirements.
+        </p>
+      </div>
+      <BulletList items={pricingFactors} class="type-lead" />
+    </div>
+  </section>
+
+  <section class="shell section">
+    <h2 class="mb-12 max-w-[20ch] type-section">Start with a pilot. Scale when it works.</h2>
+    <Engagements />
+  </section>
+
+  <ContactBand />
+</PageLayout>

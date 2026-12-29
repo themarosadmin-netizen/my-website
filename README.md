@@ -65,6 +65,10 @@ Only `dist/` should be published. If the output directory is left as the reposit
 
 Astro skips pages whose file name starts with `_`. `_work.astro` and `_terms.astro` in `src/pages/` still contain placeholders. To publish one, replace its placeholders, remove the `_`, and link it in `src/data/site.ts`.
 
+## Price list
+
+The prices are in `prices` in `src/data/content.ts`, in US dollars. `volumeMinimum` is the monthly order needed for the lowest prices. Both appear on `/pricing/` and in `/llms.txt`.
+
 ## Contact page
 
 The contact page shows the `email` from `src/data/site.ts`. If `email`, `bookingUrl` and `inquiryEndpoint` are all empty, the booking buttons and contact links are hidden.

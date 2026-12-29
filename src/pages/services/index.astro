@@ -4,7 +4,6 @@ import ContactBand from '../../components/ContactBand.astro';
 import Engagements from '../../components/Engagements.astro';
 import ServiceMap from '../../components/ServiceMap.astro';
 import { notIncluded, pricingFactors, youProvide } from '../../data/content';
-import { canContact, cta } from '../../data/site';
 import PageLayout from '../../layouts/PageLayout.astro';
 ---
 
@@ -45,13 +44,7 @@ import PageLayout from '../../layouts/PageLayout.astro';
         <p class="mt-5 max-w-copy">
           Every proposal is scoped to your creative volume and campaign requirements.
         </p>
-        {
-          canContact && (
-            <a href={cta.href} class="button-secondary mt-7">
-              Request a production estimate
-            </a>
-          )
-        }
+        <a href="/pricing/" class="button-secondary mt-7">See the price list</a>
       </div>
       <BulletList items={pricingFactors} class="type-lead" />
     </div>
