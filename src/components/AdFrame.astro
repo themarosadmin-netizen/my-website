@@ -30,10 +30,13 @@ const placement = {
   ending: 'translate(90 236) scale(0.92)',
 }[version];
 
+const BOTTLE = 'M-10 -88h20v6q18 3 18 18v56q0 8 -8 8h-40q-8 0 -8 -8v-56q0 -15 18 -18z';
+const lineHeight = version === 'hook' ? 27 : 21;
+
 const id = (name: string) => `${instance}-${name}`;
 ---
 
-<svg viewBox="0 0 180 320" aria-hidden="true" class="block h-auto w-full font-display">
+<svg viewBox="0 0 180 320" aria-hidden="true" class:list={['block h-auto w-full font-display', `ad-${version}`]}>
   <defs>
     <linearGradient id={id('back')} x1="0" y1="0" x2="0.3" y2="1">
       <stop offset="0" stop-color={looks.top}></stop>
@@ -44,6 +47,9 @@ const id = (name: string) => `${instance}-${name}`;
       <stop offset="0.3" stop-color={c('white')}></stop>
       <stop offset="1" stop-color={c('silver')}></stop>
     </linearGradient>
+    <clipPath id={id('bottle')}>
+      <path d={BOTTLE}></path>
+    </clipPath>
     <filter id={id('soft')} x="-50%" y="-50%" width="200%" height="200%">
       <feGaussianBlur stdDeviation="4"></feGaussianBlur>
     </filter>
@@ -56,7 +62,7 @@ const id = (name: string) => `${instance}-${name}`;
       <g>
         <path d="M0 106H180M0 212H180M60 0V320M120 0V320" stroke={c('silver')} stroke-opacity="0.35" stroke-width="1.5" />
         <path d="M98 300L180 190V270L140 320H84z" fill={c('jet')} opacity="0.5" filter={`url(#${id('soft')})`} />
-        <g fill={c('silver-soft')} opacity="0.75">
+        <g class="ad-bubbles" fill={c('silver-soft')} opacity="0.75">
           <circle cx="30" cy="150" r="5" />
           <circle cx="44" cy="164" r="2.5" />
           <circle cx="150" cy="140" r="3.5" />
@@ -70,8 +76,8 @@ const id = (name: string) => `${instance}-${name}`;
         {version === 'concept' && <path d="M120 0H180V120L60 236H0z" fill={c('white')} opacity="0.6" />}
         {version === 'light' && (
           <g>
-            <circle cx="142" cy="150" r="30" fill={c('white')} opacity="0.75" />
-            <path d="M54 262L8 320H70L96 262z" fill={c('slate')} opacity="0.6" filter={`url(#${id('soft')})`} />
+            <circle class="ad-sun" cx="142" cy="150" r="30" fill={c('white')} opacity="0.75" />
+            <path class="ad-shadow" d="M54 262L8 320H70L96 262z" fill={c('slate')} opacity="0.6" filter={`url(#${id('soft')})`} />
           </g>
         )}
         {version !== 'light' && (
@@ -83,23 +89,40 @@ const id = (name: string) => `${instance}-${name}`;
 
   {/* The bottle never changes: that is the point of the illustration. */}
   <g transform={placement}>
+    <g class="ad-bottle">
     <path d="M-7 -118q0 -9 7 -9t7 9v10h-14z" fill={c('silver')}></path>
     <rect x="-12" y="-109" width="24" height="22" rx="2" fill={c('coral')}></rect>
-    <path d="M-10 -88h20v6q18 3 18 18v56q0 8 -8 8h-40q-8 0 -8 -8v-56q0 -15 18 -18z" fill={`url(#${id('glass')})`}></path>
+    <path d={BOTTLE} fill={`url(#${id('glass')})`}></path>
     <rect x="-28" y="-56" width="56" height="38" fill={c('jet')}></rect>
     <rect x="-20" y="-47" width="25" height="4" fill={c('white')}></rect>
     <rect x="-20" y="-38" width="36" height="1.6" fill={c('silver')}></rect>
     <rect x="-20" y="-33" width="30" height="1.6" fill={c('silver')}></rect>
     <path d="M-23 -62v54" stroke={c('white')} stroke-width="2.5" stroke-linecap="round" opacity="0.5"></path>
+    {/* Rests just outside the bottle's outline, so it only shows as it crosses. */}
+    <g clip-path={`url(#${id('bottle')})`}>
+      <path class="ad-glint" d="M-52 0L-36 -90h12L-40 0z" fill={c('white')} opacity="0.6" transform="translate(-20 0)"></path>
+    </g>
+    </g>
   </g>
 
-  <text x="16" y="40" fill={looks.text} font-size={version === 'hook' ? 27 : 20} font-weight="600" letter-spacing="-0.6">
-    {looks.lines.map((line, i) => <tspan x="16" dy={i === 0 ? 0 : version === 'hook' ? 27 : 21}>{line}</tspan>)}
-  </text>
+  {
+    version === 'concept' && (
+      <g transform="translate(154 268)">
+        <ellipse class="ad-ripple" rx="16" ry="4" fill="none" stroke={c('coral')} stroke-width="1.5" opacity="0" />
+        <ellipse class="ad-ripple ad-ripple-2" rx="16" ry="4" fill="none" stroke={c('coral')} stroke-width="1.5" opacity="0" />
+        <path class="ad-drop" d="M0 -13q5 7 5 9a5 5 0 0 1 -10 0q0 -2 5 -9z" fill={c('coral')} opacity="0" />
+        <path class="ad-drop ad-drop-2" d="M0 -13q5 7 5 9a5 5 0 0 1 -10 0q0 -2 5 -9z" fill={c('coral')} opacity="0" />
+      </g>
+    )
+  }
+
+  <g fill={looks.text} font-size={version === 'hook' ? 27 : 20} font-weight="600" letter-spacing="-0.6">
+    {looks.lines.map((line, i) => <text class="ad-line" x="16" y={40 + i * lineHeight}>{line}</text>)}
+  </g>
 
   {
     version === 'ending' && (
-      <g>
+      <g class="ad-button">
         <rect x="16" y="272" width="148" height="30" rx="15" fill={c('coral')} />
         <text x="90" y="291.5" text-anchor="middle" font-size="13" font-weight="600" fill={c('jet')}>
           Shop the serum

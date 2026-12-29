@@ -11,7 +11,7 @@ import QualityTile from './QualityTile.astro';
       <h3 class="type-subsection text-jet">{production.title}</h3>
       <p class="mt-3 max-w-[42ch] text-jet">{production.summary}</p>
     </div>
-    <div class="tile-art mx-auto w-3/5 max-w-68"><AdFrame version="light" name="tile-light" /></div>
+    <div class="tile-art mx-auto w-3/5 max-w-68" data-travels><AdFrame version="light" name="tile-light" /></div>
     <a href={production.href} class="tile-action glass">
       See what's included<span class="sr-only"> in {production.title}</span>
     </a>
@@ -22,7 +22,7 @@ import QualityTile from './QualityTile.astro';
       <h3 class="type-subsection text-jet">{variation.title}</h3>
       <p class="mt-3 max-w-[42ch] text-jet">{variation.summary}</p>
     </div>
-    <div class="tile-art flex justify-center gap-3 md:gap-4">
+    <div class="tile-art fan flex justify-center gap-3 md:gap-4" data-plays>
       {
         (['hook', 'concept', 'ending'] as const).map((version, i) => (
           <div class:list={['w-[44%] max-w-60 shrink-0', i !== 1 && 'pt-14']}>
@@ -38,3 +38,12 @@ import QualityTile from './QualityTile.astro';
 
   <QualityTile class="lg:col-span-2" />
 </div>
+
+<script>
+  // Names the ad only when its link is followed, so other page changes just fade.
+  const art = document.querySelector<HTMLElement>('[data-travels]')!;
+  const ad = art.querySelector('svg')!;
+  const link = art.closest('.tile')!.querySelector('a')!;
+  addEventListener('pageshow', () => ad.style.removeProperty('view-transition-name'));
+  link.addEventListener('click', () => ad.style.setProperty('view-transition-name', 'ad'));
+</script>

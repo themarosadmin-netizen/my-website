@@ -1,0 +1,472 @@
+/**
+ * Micro animations. Everything here plays once and ends on the normal, static
+ * design, so the page is complete without JavaScript or with reduced motion.
+ *
+ * Mark an element with data-plays and src/scripts/plays.ts adds .waits until it
+ * scrolls into view, then .plays. While waiting, the animation is paused on its
+ * first frame. The hero stage adds .plays to the chosen ad itself.
+ */
+@layer components {
+  .waits,
+  .waits * {
+    animation-play-state: paused !important;
+  }
+
+  /* ---- Ads: each version animates the thing that makes it different ---- */
+  .ad-line,
+  .ad-bottle,
+  .ad-button,
+  .ad-bubbles circle {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .stage-frame.plays .ad-glint {
+    animation: ad-glint 1100ms 500ms ease-in-out backwards;
+  }
+
+  .stage-frame.plays .ad-drop {
+    animation: ad-drop 700ms 900ms cubic-bezier(0.5, 0, 0.9, 0.6) backwards;
+  }
+
+  .stage-frame.plays .ad-drop-2 {
+    animation-delay: 1500ms;
+  }
+
+  .stage-frame.plays .ad-ripple {
+    animation: ad-ripple 700ms 1560ms ease-out backwards;
+  }
+
+  .stage-frame.plays .ad-ripple-2 {
+    animation-delay: 2160ms;
+  }
+
+  .stage-frame.plays .ad-hook .ad-line,
+  .stage-frame.plays .ad-ending .ad-line {
+    animation: ad-rise 800ms 150ms var(--ease-spring) backwards;
+  }
+
+  .stage-frame.plays .ad-line:nth-child(2) {
+    animation-delay: 270ms !important;
+  }
+
+  .stage-frame.plays .ad-line:nth-child(3) {
+    animation-delay: 390ms !important;
+  }
+
+  .stage-frame.plays .ad-sun {
+    animation: ad-sun 1400ms 150ms var(--ease-spring) backwards;
+  }
+
+  .stage-frame.plays .ad-shadow {
+    animation: ad-shadow 900ms 350ms ease-out backwards;
+  }
+
+  .stage-frame.plays .ad-scene .ad-bottle {
+    animation: ad-tumble 1300ms 100ms var(--ease-spring) backwards;
+  }
+
+  .stage-frame.plays .ad-bubbles circle {
+    animation: ad-bubble 1300ms 250ms ease-out backwards;
+  }
+
+  .stage-frame.plays .ad-bubbles circle:nth-child(even) {
+    animation-delay: 500ms;
+  }
+
+  .stage-frame.plays .ad-button {
+    animation: pop 800ms 550ms var(--ease-spring) backwards;
+  }
+
+  /* ---- Service tile: one ad deals out into its variations ---- */
+  /* Isolated, so the raised middle card stays below the tile's button. */
+  .fan {
+    isolation: isolate;
+  }
+
+  .fan > * {
+    position: relative;
+  }
+
+  .fan > :nth-child(2) {
+    z-index: 1;
+  }
+
+  .fan.plays > :first-child,
+  .fan.waits > :first-child {
+    animation: deal 1100ms 150ms var(--ease-spring) backwards;
+    --from: 104%;
+  }
+
+  .fan.plays > :last-child,
+  .fan.waits > :last-child {
+    animation: deal 1100ms 150ms var(--ease-spring) backwards;
+    --from: -104%;
+  }
+
+  /* ---- Ticks draw one after another. The text beside them never hides. ---- */
+  .tick {
+    stroke-dasharray: 1;
+  }
+
+  :is(.plays, .waits) .tick {
+    animation: draw 450ms 300ms ease-out backwards;
+  }
+
+  :is(.plays, .waits) li:nth-child(2) .tick {
+    animation-delay: 600ms;
+  }
+
+  :is(.plays, .waits) li:nth-child(3) .tick {
+    animation-delay: 900ms;
+  }
+
+  :is(.plays, .waits) li:nth-child(4) .tick {
+    animation-delay: 1200ms;
+  }
+
+  :is(.plays, .waits) li:nth-child(n + 5) .tick {
+    animation-delay: 1500ms;
+  }
+
+  /* ---- Process artwork ---- */
+  .sketch-line {
+    stroke-dasharray: 1;
+  }
+
+  :is(.plays, .waits) .sketch-wipe {
+    animation: wipe 900ms 100ms ease-in-out backwards;
+  }
+
+  :is(.plays, .waits) .sketch-line {
+    animation: draw 1000ms 600ms ease-in-out backwards;
+  }
+
+  :is(.plays, .waits) .sketch-label {
+    animation-delay: 1400ms;
+  }
+
+  /* The finished ad fills the sketch from below, then draws back to show both. */
+  .sketch-ad {
+    clip-path: polygon(100% 32%, 100% 100%, 0 100%, 0 76%);
+  }
+
+  :is(.plays, .waits) .sketch-ad {
+    animation: become-ad 2400ms 1900ms backwards;
+  }
+
+  /* Two references tilt apart. */
+  :is(.plays, .waits) > .step-pair {
+    animation: tilt-apart 1000ms 100ms var(--ease-spring) backwards;
+    --from: 50%;
+  }
+
+  :is(.plays, .waits) > .step-pair:last-child {
+    --from: -50%;
+  }
+
+  /* A batch deals out from one card. */
+  :is(.plays, .waits) > .step-card {
+    animation: deal 1000ms 100ms var(--ease-spring) backwards;
+  }
+
+  .step-card:nth-child(2) {
+    --from: -44%;
+  }
+
+  .step-card:nth-child(3) {
+    --from: -88%;
+  }
+
+  .step-card:nth-child(4) {
+    --from: -132%;
+  }
+
+  :is(.plays, .waits) > .step-panel {
+    animation: pop 800ms 100ms var(--ease-spring) backwards;
+  }
+
+  /* One file becomes three formats. */
+  :is(.plays, .waits) > .step-format {
+    animation: format 1000ms 200ms var(--ease-spring) backwards;
+    --from: -90%;
+  }
+
+  :is(.plays, .waits) > .step-format:last-child {
+    animation-delay: 380ms;
+  }
+
+  /* ---- Home page: the process line fills, the statement arrives in turn ---- */
+  .step-line {
+    position: relative;
+    border-top: 2px solid var(--color-line);
+  }
+
+  .step-line::before {
+    content: '';
+    position: absolute;
+    inset: -2px 0 auto;
+    height: 2px;
+    background: var(--color-heading);
+    transform-origin: left;
+  }
+
+  :is(.plays, .waits) > .step-line::before {
+    animation: fill 450ms ease-in-out backwards;
+  }
+
+  .waits > .step-line::before {
+    animation-play-state: paused;
+  }
+
+  :is(.plays, .waits) > .step-line:nth-child(2)::before {
+    animation-delay: 350ms;
+  }
+
+  :is(.plays, .waits) > .step-line:nth-child(3)::before {
+    animation-delay: 700ms;
+  }
+
+  :is(.plays, .waits) > .step-line:nth-child(4)::before {
+    animation-delay: 1050ms;
+  }
+
+  :is(.plays, .waits) > .step-line:nth-child(5)::before {
+    animation-delay: 1400ms;
+  }
+
+  :is(.plays, .waits) > .statement {
+    animation: statement 900ms var(--ease-spring) backwards;
+  }
+
+  :is(.plays, .waits) > .statement:nth-child(2) {
+    animation-delay: 220ms;
+  }
+
+  :is(.plays, .waits) > .statement:nth-child(3) {
+    animation-delay: 440ms;
+  }
+
+  /* ---- Industry rows: a preview springs in beside the hovered row ---- */
+  .row-preview,
+  .row-preview-note {
+    display: none;
+  }
+
+  @media (hover: hover) and (min-width: 64rem) {
+    .row-preview-note {
+      display: block;
+    }
+
+    .row-preview {
+      display: block;
+      position: absolute;
+      z-index: 1;
+      top: 50%;
+      right: 0;
+      width: 12.5rem;
+      height: 9rem;
+      overflow: clip;
+      border-radius: 1.25rem;
+      box-shadow: 0 18px 36px -16px color-mix(in srgb, var(--color-jet) 50%, transparent);
+      pointer-events: none;
+      opacity: 0;
+      translate: 3rem -50%;
+      rotate: 7deg;
+      scale: 0.8;
+      transition:
+        opacity 160ms,
+        translate 600ms var(--ease-spring),
+        rotate 600ms var(--ease-spring),
+        scale 600ms var(--ease-spring);
+    }
+
+    .group:is(:hover, :focus-visible) .row-preview {
+      opacity: 1;
+      translate: 0 -50%;
+      rotate: -2deg;
+      scale: 1;
+    }
+  }
+
+  /* ---- Hover ---- */
+  .tile-art > *,
+  .nudge {
+    transition: translate 600ms var(--ease-spring);
+  }
+
+  @media (hover: hover) {
+    .tile:hover .tile-art > * {
+      translate: 0 -0.75rem;
+    }
+
+    .tile:hover .fan > :first-child {
+      translate: -0.75rem -0.25rem;
+    }
+
+    .tile:hover .fan > :last-child {
+      translate: 0.75rem -0.25rem;
+    }
+
+    .group:hover .nudge {
+      translate: 0.625rem 0;
+    }
+  }
+}
+
+@keyframes ad-glint {
+  to {
+    translate: 125px 0;
+  }
+}
+
+@keyframes ad-drop {
+  from {
+    opacity: 1;
+    translate: 0 -190px;
+  }
+
+  99% {
+    opacity: 1;
+    translate: none;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes ad-ripple {
+  from {
+    opacity: 0.9;
+    scale: 0.1;
+  }
+
+  to {
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+@keyframes ad-rise {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+
+@keyframes ad-sun {
+  from {
+    translate: -84px 60px;
+  }
+}
+
+@keyframes ad-shadow {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes ad-tumble {
+  from {
+    rotate: -30deg;
+  }
+}
+
+@keyframes ad-bubble {
+  from {
+    opacity: 0;
+    translate: 0 50px;
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    scale: 0.7;
+  }
+}
+
+@keyframes deal {
+  from {
+    translate: var(--from, 0) 0;
+  }
+}
+
+@keyframes tilt-apart {
+  from {
+    rotate: 0deg;
+    translate: var(--from) 0;
+  }
+}
+
+@keyframes format {
+  from {
+    opacity: 0;
+    scale: 0.6;
+    translate: var(--from) 0;
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes wipe {
+  from {
+    clip-path: inset(-5px -5px 105% -5px);
+  }
+
+  to {
+    clip-path: inset(-5px);
+  }
+}
+
+@keyframes become-ad {
+  from {
+    clip-path: polygon(100% 100%, 100% 100%, 0 100%, 0 144%);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1);
+  }
+
+  40%,
+  68% {
+    clip-path: polygon(100% -46%, 100% 100%, 0 100%, 0 -2%);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1);
+  }
+}
+
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes statement {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+}
+
+/* ---- Between pages: a short cross-fade, and a clicked tile's ad travels ---- */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+/* The magnifier page's ad receives the one that travelled. */
+.travelled {
+  view-transition-name: ad;
+}
+
+::view-transition-group(root) {
+  animation-duration: 200ms;
+}
+
+::view-transition-group(ad) {
+  animation-duration: 500ms;
+  animation-timing-function: var(--ease-spring);
+}

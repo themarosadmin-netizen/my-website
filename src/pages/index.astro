@@ -2,6 +2,7 @@
 import ContactBand from '../components/ContactBand.astro';
 import Engagements from '../components/Engagements.astro';
 import FaqList from '../components/FaqList.astro';
+import ProductArt from '../components/ProductArt.astro';
 import ServiceMap from '../components/ServiceMap.astro';
 import VariationStage from '../components/VariationStage.astro';
 import { differences, faqs, industries, outcomes, problems, processSteps } from '../data/content';
@@ -105,10 +106,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   </section>
 
   <section class="shell section">
-    <h2 class="type-section">
-      <span class="block">AI speed.</span>
-      <span class="block">Production discipline.</span>
-      <span class="block">Human judgment.</span>
+    <h2 class="type-section" data-plays>
+      <span class="statement block">AI speed.</span>
+      <span class="statement block">Production discipline.</span>
+      <span class="statement block">Human judgment.</span>
     </h2>
     <div class="mt-14 grid gap-x-16 gap-y-12 md:grid-cols-2">
       {
@@ -124,10 +125,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
   <section class="shell section">
     <h2 class="max-w-[20ch] type-section">From creative brief to production-ready assets.</h2>
-    <ol class="mt-14 grid gap-8 lg:grid-cols-5 lg:gap-6">
+    <ol data-plays class="mt-14 grid gap-8 lg:grid-cols-5 lg:gap-6">
       {
         processSteps.map(({ title, output }, index) => (
-          <li class="border-t-2 border-heading pt-4">
+          <li class="step-line pt-4">
             <h3 class="type-subsection text-wrap">
               {index + 1}. {title}
             </h3>
@@ -165,14 +166,18 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       {
         industries.map(({ id, title, summary }) => (
           <li>
-            <a href={`/industries/#${id}`} class="group grid gap-2 py-7 md:grid-cols-2 md:gap-12">
-              <span class="type-subsection text-heading group-hover:text-supporting">{title}</span>
+            <a href={`/industries/#${id}`} class="group relative grid gap-2 py-7 md:grid-cols-2 md:gap-12 lg:grid-cols-[1fr_1fr_12.5rem]">
+              <span class="nudge type-subsection text-heading group-hover:text-supporting">{title}</span>
               <span class="text-supporting">{summary}</span>
+              <span class="row-preview">
+                <ProductArt industry={id} />
+              </span>
             </a>
           </li>
         ))
       }
     </ul>
+    <p class="row-preview-note type-caption mt-4">Illustrations with invented products, not client work.</p>
   </section>
 
   <ContactBand />

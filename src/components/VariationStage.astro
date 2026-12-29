@@ -120,7 +120,20 @@ const START = 2;
     }
   }
 
-  buttons.forEach((button, i) => button.addEventListener('click', () => go(i)));
+  /** Plays an ad's short scene from the start. The CSS is in motion.css. */
+  function play(index: number) {
+    frames.forEach((frame) => frame.classList.remove('plays'));
+    void frames[index].offsetWidth; // Applies the removal, so the same ad can replay.
+    frames[index].classList.add('plays');
+    stage.dispatchEvent(new CustomEvent('ad:play', { detail: index }));
+  }
+
+  buttons.forEach((button, i) =>
+    button.addEventListener('click', () => {
+      go(i);
+      play(i);
+    }),
+  );
 
   /** Drag either the glass control or the frames; both move the same value. */
   function draggable(element: HTMLElement, unit: () => number) {
@@ -157,7 +170,9 @@ const START = 2;
       if (start && dragging) {
         if (event.timeStamp - sample.time > 80) velocity = 0;
         // Let go with speed and it carries on in that direction.
+        const from = target;
         go(Math.round(position + Math.min(Math.max(velocity * 0.12, -1), 1)));
+        if (target !== from) play(target);
       }
       start = undefined;
     };
@@ -223,4 +238,36 @@ const START = 2;
   draggable(track, () => -(frames[1].offsetLeft - frames[0].offsetLeft));
   addEventListener('resize', render);
   render();
+
+  // The first ad plays once the stage is on screen, unless a visitor got there first.
+  new IntersectionObserver(
+    ([entry], observer) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      if (!frames.some((frame) => frame.classList.contains('plays'))) play(target);
+    },
+    { threshold: 0.4 },
+  ).observe(stage);
+
+  /**
+   * Swaps the drawn bottle for a 3D one, once the page has finished loading and
+   * the stage is near the screen. Phones, tablets, data saver and reduced motion
+   * keep the drawing and never download the 3D code.
+   */
+  const saveData = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
+  if (matchMedia('(min-width: 64rem) and (hover: hover) and (pointer: fine)').matches && !reduced.matches && !saveData) {
+    const load = () =>
+      new IntersectionObserver(
+        ([entry], observer) => {
+          if (!entry.isIntersecting) return;
+          observer.disconnect();
+          import('../scripts/bottle')
+            .then(({ mountBottle }) => mountBottle(stage))
+            .catch(() => {}); // No usable graphics: the drawing stays.
+        },
+        { rootMargin: '200px' },
+      ).observe(stage);
+    if (document.readyState === 'complete') load();
+    else addEventListener('load', load, { once: true });
+  }
 </script>
