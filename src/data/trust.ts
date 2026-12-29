@@ -7,7 +7,7 @@ export const trustPages = {
     title: 'Trust',
     href: '/trust/',
     updated: '2026-12-29',
-    summary: 'How this website is secured, and what we have not published yet.',
+    summary: 'How this website is secured, how to report a problem, and what we have not published yet.',
   },
   review: {
     title: 'AI and human review',
@@ -55,5 +55,4 @@ export const notPublished = [
   'A data processing agreement',
   'Whether delivered files carry AI provenance metadata, and which review records we keep',
   'Service levels, insurance and incident notification terms',
-  'A security contact for reporting vulnerabilities',
 ];

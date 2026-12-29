@@ -62,13 +62,15 @@ Only `dist/` should be published. If the output directory is left as the reposit
 
 ## Unpublished pages
 
-Astro skips pages whose file name starts with `_`. `_work.astro`, `_terms.astro` and `_contact.astro` in `src/pages/` still contain placeholders. To publish one, replace its placeholders, remove the `_`, and link it in `src/data/site.ts`.
+Astro skips pages whose file name starts with `_`. `_work.astro` and `_terms.astro` in `src/pages/` still contain placeholders. To publish one, replace its placeholders, remove the `_`, and link it in `src/data/site.ts`.
 
 ## Contact page
 
-With no `email`, `bookingUrl` or `inquiryEndpoint` in `src/data/site.ts`, all booking buttons and the contact link are hidden. When you set one, finish `src/pages/_contact.astro` and rename it to `contact.astro` in the same change, or those buttons lead to a missing page. Update the privacy notice too if the site starts collecting personal information.
+The contact page shows the `email` from `src/data/site.ts`. If `email`, `bookingUrl` and `inquiryEndpoint` are all empty, the booking buttons and contact links are hidden.
 
-The form is ready, but its button stays disabled until something can receive the messages. A Cloudflare Pages Function with an email provider is one option. Once it works, set `inquiryEndpoint` in `src/data/site.ts`. Add spam protection, such as Cloudflare Turnstile, before launch.
+To use the inquiry form instead, set `inquiryEndpoint` once something can receive the messages. A Cloudflare Pages Function with an email provider is one option. Before launch, add spam protection, such as Cloudflare Turnstile, and update the privacy notice and cookie page.
+
+The email is also in `public/.well-known/security.txt`. That file expires on 1 December 2027: before then, check that the mailbox is still monitored and set a new date less than a year ahead.
 
 ## Videos
 

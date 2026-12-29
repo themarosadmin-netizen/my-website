@@ -1,6 +1,7 @@
 ---
 import BulletList from '../components/BulletList.astro';
 import PolicySection from '../components/PolicySection.astro';
+import { site } from '../data/site';
 import { formatDate, trustPages } from '../data/trust';
 import PageLayout from '../layouts/PageLayout.astro';
 
@@ -45,6 +46,14 @@ import PageLayout from '../layouts/PageLayout.astro';
     </PolicySection>
     <PolicySection title="Known limitation">
       <p>On very narrow screens, the home page scrolls sideways if you also increase letter and word spacing.</p>
+    </PolicySection>
+    <PolicySection title="Report a problem">
+      <p>
+        If something on this website is hard to use, email <a
+          href={`mailto:${site.email}?subject=Accessibility`}
+          class="text-link wrap-anywhere">{site.email}</a
+        >. Tell us which page it was and, if you like, which browser or assistive technology you use.
+      </p>
     </PolicySection>
   </div>
 </PageLayout>

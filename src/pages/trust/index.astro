@@ -1,6 +1,7 @@
 ---
 import BulletList from '../../components/BulletList.astro';
 import PolicySection from '../../components/PolicySection.astro';
+import { site } from '../../data/site';
 import { formatDate, notPublished, trustPages } from '../../data/trust';
 import PageLayout from '../../layouts/PageLayout.astro';
 
@@ -43,13 +44,23 @@ const links = [
       />
     </PolicySection>
 
+    <PolicySection title="Report a vulnerability" id="report-a-vulnerability">
+      <p>
+        If you find a security problem on this website, email <a
+          href={`mailto:${site.email}?subject=Security%20report`}
+          class="text-link wrap-anywhere">{site.email}</a
+        > with "Security report" in the subject. Include the page address, the steps to reproduce the problem and what it could affect.
+      </p>
+      <p>Please do not access other people's data, disrupt the website or send us passwords.</p>
+    </PolicySection>
+
     <PolicySection title="What we have not published yet" id="not-published">
       <p>
         As of {formatDate(trust.updated)}, this website does not provide the following. Please do not assume any of it is
         in place because we have not mentioned it elsewhere.
       </p>
       <BulletList items={notPublished} />
-      <p>If your procurement process depends on one of these, raise it before a project starts.</p>
+      <p>If your procurement process depends on one of these, <a href="/contact/" class="text-link">ask us</a> before a project starts.</p>
     </PolicySection>
   </div>
 </PageLayout>

@@ -1,38 +1,52 @@
 ---
+import PolicySection from '../components/PolicySection.astro';
+import { site } from '../data/site';
 import PageLayout from '../layouts/PageLayout.astro';
 
-// Describes the site as it is now: no form, analytics or cookies.
+// Describes the site as it is now: a contact email, but no form, analytics or cookies.
 // Update it before adding any of these.
 const sections = [
   {
     title: 'What this website collects',
-    body: 'This website has no forms, accounts, analytics or advertising trackers, and we do not set cookies. You can read every page without giving us personal information.',
+    body: 'This website has no forms, accounts, analytics or advertising trackers, and we do not set cookies. You can read every page without telling us who you are.',
   },
   {
     title: 'Hosting',
     body: 'The website is hosted by Cloudflare. To deliver pages and protect the site, Cloudflare processes technical information such as your IP address, browser type and the page you request, under its own privacy policy.',
   },
   {
+    title: 'When you email us',
+    body: 'We receive your email address and whatever you include in the message. We use it to reply to you and to discuss possible work. Our mailbox is provided by Google, which processes messages under its own privacy policy. Please do not send sensitive information by email.',
+  },
+  {
     title: 'Changes to this notice',
-    body: 'If the website starts collecting personal information, for example through an inquiry form, we will update this page first.',
+    body: 'If the website starts collecting information in another way, for example through an inquiry form, we will update this page first.',
   },
 ];
 ---
 
 <PageLayout
   title="Privacy Notice"
-  description="What information the Themaros website collects, and how the site is hosted."
+  description="What information the Themaros website collects, and how the site is hosted and what happens when you email us."
   heading="Privacy notice"
-  intro="This notice covers the themaros.com website. Last updated 28 December 2026."
+  intro="This notice covers the themaros.com website. Last updated 29 December 2026."
 >
-  <div class="shell space-y-12 py-16 md:py-20">
+  <div class="shell py-6 md:py-10">
     {
       sections.map(({ title, body }) => (
-        <section class="max-w-copy">
-          <h2 class="type-subsection">{title}</h2>
-          <p class="mt-3">{body}</p>
-        </section>
+        <PolicySection title={title}>
+          <p>{body}</p>
+        </PolicySection>
       ))
     }
+    <PolicySection title="Your information" id="your-information">
+      <p>
+        To ask what personal information we hold about you, or to have it corrected, deleted or sent to you, or to
+        object to how we use it, email <a href={`mailto:${site.email}?subject=Privacy%20request`} class="text-link wrap-anywhere"
+          >{site.email}</a
+        >. We may need to confirm who you are first.
+      </p>
+      <p>You can also complain to the data protection authority where you live.</p>
+    </PolicySection>
   </div>
 </PageLayout>

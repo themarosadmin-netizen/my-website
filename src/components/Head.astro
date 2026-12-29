@@ -25,6 +25,7 @@ const organization = {
   name: site.name,
   url: site.url,
   description: 'High-fidelity AI video ad production for premium D2C brands.',
+  ...(site.email && { email: site.email }),
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: 'Services',

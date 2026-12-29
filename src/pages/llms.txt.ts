@@ -12,7 +12,7 @@ export const GET: APIRoute = () =>
 
 > High-fidelity AI video ad production for premium D2C brands. A production service, not access to a video generator.
 
-## Services
+${site.email && `Contact: ${site.email}\n\n`}## Services
 
 ${link(production.title, production.href, production.summary)}
 ${link(variation.title, variation.href, variation.summary)}

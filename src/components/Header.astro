@@ -30,8 +30,9 @@ const current = (href: string) => (path === href ? 'page' : path.startsWith(href
 
     <div class:list={['flex items-center gap-3', !canContact && 'lg:hidden']}>
       {
+        // Too wide for the smallest phones, where the menu has this link.
         canContact && (
-          <a href={cta.href} class="button px-5 py-1.5">
+          <a href={cta.href} class="button px-5 max-[400px]:hidden py-1.5">
             Book<span class="max-sm:sr-only"> an assessment</span>
           </a>
         )
