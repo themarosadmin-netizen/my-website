@@ -67,7 +67,7 @@ Astro skips pages whose file name starts with `_`. `_work.astro` and `_terms.ast
 
 ## Price list
 
-The prices are in `prices` in `src/data/content.ts`, in US dollars. `volumeMinimum` is the monthly order needed for the lowest prices. Both appear on `/pricing/` and in `/llms.txt`.
+The prices are in `prices` in `src/data/content.ts`, in US dollars. `recurringTerms` sets the commitment, monthly assets and monthly spend needed for the lowest prices. Both appear on `/pricing/` and in `/llms.txt`.
 
 ## Contact page
 

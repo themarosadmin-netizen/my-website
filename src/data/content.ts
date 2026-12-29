@@ -174,7 +174,7 @@ export const engagements = [
 
 /**
  * US dollars per finished asset: `list` for a one-off order, `from` for
- * recurring production of at least `volumeMinimum` assets a month. Checked against market rates in December 2026.
+ * recurring production that meets `recurringTerms`. Checked against market rates in December 2026.
  */
 export const prices = [
   { asset: 'Video ad, 15 seconds', detail: 'New concept from your product assets, one format', list: 750, from: 500 },
@@ -186,8 +186,8 @@ export const prices = [
   { asset: 'Format adaptation', detail: 'An approved ad in another aspect ratio', list: 75, from: 50 },
 ];
 
-/** Finished assets a month needed for the `from` prices. */
-export const volumeMinimum = 10;
+/** What an order needs to get the `from` prices. `spend` is US dollars a month. */
+const recurringTerms = { months: 3, assets: 10, spend: 2000 };
 
 /** Lowest price of a complete new ad, not of a variation. */
 export const lowestAdPrice = Math.min(...prices.filter(({ asset }) => asset.startsWith('Video ad')).map(({ from }) => from));
@@ -198,6 +198,8 @@ export const formatPrice = (price: number) =>
     currency: 'USD',
     minimumFractionDigits: Number.isInteger(price) ? 0 : 2,
   }).format(price);
+
+export const lowestPriceTerms = `The lowest price applies to recurring production with a ${recurringTerms.months}-month commitment, at least ${recurringTerms.assets} finished assets a month and a monthly total of at least ${formatPrice(recurringTerms.spend)}.`;
 
 export const pricingFactors = [
   'Number of finished video assets',
