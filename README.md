@@ -35,7 +35,8 @@ Change colours and type in `src/styles/tokens.css` only. Tailwind's default pale
 - **Coral:** only for calls to action and active states. Put jet text on it, never white, and do not use it for text on white. Both fail contrast.
 - **Type:** Space Grotesk for headings and navigation, Inter for everything else. Use `type-hero`, `type-page`, `type-section`, `type-subsection`, `type-lead`, `type-caption` and `type-nav`.
 - **Glass:** use `glass` or `glass-dark` only for things that float over artwork, such as menus, controls and tile panels. Keep ordinary text on solid backgrounds.
-- **Motion:** `VariationStage` and `Loupe` are the only components with JavaScript. Both use springs that can be redirected mid-movement and respect reduced motion.
+- **3D bottle:** `src/scripts/bottle.ts` draws it with Three.js over the hero ads. It loads after the page, only on desktop-size screens with a mouse. Phones, data saver, reduced motion and computers without graphics acceleration keep the drawn bottle. Shape, materials and the light for each version are at the top of that file.
+- **Motion:** `VariationStage` and `Loupe` use JavaScript springs that can be redirected mid-movement. Everything else is CSS in `src/styles/motion.css`: add `data-plays` to an element and its animation runs once when it scrolls into view. Every animation ends on the static design and is off for reduced motion.
 
 The favicon, touch icon, share image and `theme-color` tag cannot read the tokens. Update them by hand if the palette changes.
 

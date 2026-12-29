@@ -18,8 +18,15 @@ const { heading: Heading = 'h3', class: className } = Astro.props;
   <div class="glass-dark relative p-7 md:p-10 lg:m-5 lg:max-w-xl lg:rounded-[1.75rem]">
     <Heading class={Heading === 'h2' ? 'type-section' : 'type-subsection'}>{qualityControl.title}</Heading>
     <p class="mt-3">{qualityControl.summary} We check:</p>
-    <ul class="mt-6 divide-y divide-white/20 border-t border-white/20">
-      {qualityControl.checks.map((check) => <li class="py-3">{check}</li>)}
+    <ul data-plays class="mt-6 divide-y divide-white/20 border-t border-white/20">
+      {qualityControl.checks.map((check) => (
+        <li class="flex gap-3 py-3">
+          <svg viewBox="0 0 16 16" class="mt-1.5 size-4 shrink-0 fill-none stroke-coral stroke-2" aria-hidden="true">
+            <path d="M2 8.5l4 4 8-9" pathLength="1" class="tick" />
+          </svg>
+          {check}
+        </li>
+      ))}
     </ul>
   </div>
 </article>

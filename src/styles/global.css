@@ -2,6 +2,7 @@
 @import '@fontsource-variable/space-grotesk';
 @import '@fontsource-variable/inter';
 @import './tokens.css';
+@import './motion.css';
 
 @layer base {
   body {
@@ -147,6 +148,7 @@
   }
 
   .stage-frame {
+    position: relative;
     width: var(--frame-width);
     flex: none;
     overflow: hidden;
@@ -156,6 +158,30 @@
 
   .stage-frame:not(:nth-child(3)) {
     transform: scale(0.9);
+  }
+
+  /* The 3D bottle fades in over the drawn one, which then switches off. */
+  .stage-bottle {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 350ms;
+  }
+
+  .has-bottle .stage-bottle {
+    opacity: 1;
+  }
+
+  .stage .ad-bottle {
+    transition: visibility 0s;
+  }
+
+  .has-bottle .ad-bottle {
+    visibility: hidden;
+    transition-delay: 350ms;
   }
 
   .stage-control {
@@ -213,7 +239,7 @@
   /* ---- Tiles: artwork with a glass control floating over it ---- */
   .tile {
     position: relative;
-    overflow: hidden;
+    overflow: clip;
     border-radius: var(--radius-tile);
   }
 
@@ -375,7 +401,8 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
+/* Printing also skips motion, so nothing is caught waiting to appear. */
+@media (prefers-reduced-motion: reduce), print {
   *,
   ::before,
   ::after,
