@@ -4,13 +4,13 @@ import {
   engagements,
   formatPrice,
   industries,
+  lowestPriceTerms,
   notIncluded,
   prices,
   pricingFactors,
   production,
   qualityControl,
   variation,
-  volumeMinimum,
 } from '../data/content';
 import { site } from '../data/site';
 import { notPublished, trustPages } from '../data/trust';
@@ -41,7 +41,7 @@ ${list(engagements.map(({ title, body, bestFor }) => `${title}: ${body} Best for
 
 ## Pricing
 
-${link('Price list', '/pricing/', `Prices per finished asset, in US dollars. The lowest price applies to recurring production of ${volumeMinimum} or more finished assets a month.`)}
+${link('Price list', '/pricing/', `Prices per finished asset, in US dollars. ${lowestPriceTerms}`)}
 ${list(prices.map(({ asset, detail, list, from }) => `${asset} (${detail}): list price ${formatPrice(list)}, as low as ${formatPrice(from)}`))}
 
 Every proposal is scoped individually. Factors:

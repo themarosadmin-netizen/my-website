@@ -2,7 +2,7 @@
 import BulletList from '../components/BulletList.astro';
 import ContactBand from '../components/ContactBand.astro';
 import Engagements from '../components/Engagements.astro';
-import { formatPrice, lowestAdPrice, prices, pricingFactors, volumeMinimum } from '../data/content';
+import { formatPrice, lowestAdPrice, lowestPriceTerms, prices, pricingFactors } from '../data/content';
 import { canContact, cta } from '../data/site';
 import PageLayout from '../layouts/PageLayout.astro';
 ---
@@ -42,8 +42,7 @@ import PageLayout from '../layouts/PageLayout.astro';
       </tbody>
     </table>
     <p class="type-caption mt-5 max-w-copy">
-      Prices are in US dollars. List price applies to one-off orders. The lowest price applies to recurring production
-      of {volumeMinimum} or more finished assets a month.
+      Prices are in US dollars. List price applies to one-off orders. {lowestPriceTerms}
     </p>
     <div class="mt-9 flex flex-wrap items-center gap-x-8 gap-y-5">
       {canContact && <a href={cta.href} class="button">Request a production estimate</a>}
