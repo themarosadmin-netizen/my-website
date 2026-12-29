@@ -1,6 +1,17 @@
 /** Plain-text summary of the company for AI tools, built from the same data as the pages. */
 import type { APIRoute } from 'astro';
-import { engagements, industries, notIncluded, pricingFactors, production, qualityControl, variation } from '../data/content';
+import {
+  engagements,
+  formatPrice,
+  industries,
+  notIncluded,
+  prices,
+  pricingFactors,
+  production,
+  qualityControl,
+  variation,
+  volumeMinimum,
+} from '../data/content';
 import { site } from '../data/site';
 import { notPublished, trustPages } from '../data/trust';
 
@@ -30,7 +41,10 @@ ${list(engagements.map(({ title, body, bestFor }) => `${title}: ${body} Best for
 
 ## Pricing
 
-Every proposal is scoped individually. No prices are published. Factors:
+${link('Price list', '/pricing/', `Prices per finished asset, in US dollars. The lowest price applies to recurring production of ${volumeMinimum} or more finished assets a month.`)}
+${list(prices.map(({ asset, detail, list, from }) => `${asset} (${detail}): list price ${formatPrice(list)}, as low as ${formatPrice(from)}`))}
+
+Every proposal is scoped individually. Factors:
 
 ${list(pricingFactors)}
 

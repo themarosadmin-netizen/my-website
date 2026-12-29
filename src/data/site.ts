@@ -44,6 +44,7 @@ export const cta = {
 
 export const navigation = [
   { label: 'Services', href: '/services/' },
+  { label: 'Pricing', href: '/pricing/' },
   { label: 'Industries', href: '/industries/' },
   { label: 'Process', href: '/process/' },
   { label: 'FAQ', href: '/faq/' },
@@ -57,6 +58,7 @@ export const footerNavigation = [
       { label: 'All services', href: '/services/' },
       { label: 'AI video ad production', href: '/services/ai-video-ad-production/' },
       { label: 'Creative variation', href: '/services/creative-variation/' },
+      { label: 'Pricing', href: '/pricing/' },
       { label: 'Industries', href: '/industries/' },
     ],
   },

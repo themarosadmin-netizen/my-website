@@ -172,6 +172,33 @@ export const engagements = [
   },
 ];
 
+/**
+ * US dollars per finished asset: `list` for a one-off order, `from` for
+ * recurring production of at least `volumeMinimum` assets a month. Checked against market rates in December 2026.
+ */
+export const prices = [
+  { asset: 'Video ad, 15 seconds', detail: 'New concept from your product assets, one format', list: 750, from: 500 },
+  { asset: 'Video ad, 30 seconds', detail: 'New concept from your product assets, one format', list: 1000, from: 700 },
+  { asset: 'Hook variation', detail: 'New opening sequence on an approved ad', list: 150, from: 100 },
+  { asset: 'Scene variation', detail: 'Replaced or adapted scenes in an approved ad', list: 300, from: 200 },
+  { asset: 'Voiceover variation', detail: 'New voiceover or audio on an approved ad', list: 150, from: 100 },
+  { asset: 'Ending variation', detail: 'New ending and call to action on an approved ad', list: 150, from: 100 },
+  { asset: 'Format adaptation', detail: 'An approved ad in another aspect ratio', list: 75, from: 50 },
+];
+
+/** Finished assets a month needed for the `from` prices. */
+export const volumeMinimum = 10;
+
+/** Lowest price of a complete new ad, not of a variation. */
+export const lowestAdPrice = Math.min(...prices.filter(({ asset }) => asset.startsWith('Video ad')).map(({ from }) => from));
+
+export const formatPrice = (price: number) =>
+  new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD',
+    minimumFractionDigits: Number.isInteger(price) ? 0 : 2,
+  }).format(price);
+
 export const pricingFactors = [
   'Number of finished video assets',
   'Number and complexity of variations',
