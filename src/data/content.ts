@@ -173,12 +173,18 @@ export const engagements = [
 ];
 
 /**
- * US dollars per finished asset: `list` for a one-off order, `from` for
+ * US dollars per finished asset, or per package: `list` for a one-off order, `from` for
  * recurring production that meets `recurringTerms`. Checked against market rates in December 2026.
  */
 export const prices = [
-  { asset: 'Video ad, 15 seconds', detail: 'New concept from your product assets, one format', list: 750, from: 500 },
-  { asset: 'Video ad, 30 seconds', detail: 'New concept from your product assets, one format', list: 1000, from: 700 },
+  { asset: 'Video ad, 15 seconds', detail: 'One finished video: a new concept from your product assets, in one format', list: 750, from: 500 },
+  { asset: 'Video ad, 30 seconds', detail: 'One finished video: a new concept from your product assets, in one format', list: 1000, from: 700 },
+  {
+    asset: '30-second ad with 3 hooks',
+    detail: 'Four finished videos: the ad and 3 versions with different openings, for less than buying them separately',
+    list: 1300,
+    from: 900,
+  },
   { asset: 'Hook variation', detail: 'New opening sequence on an approved ad', list: 150, from: 100 },
   { asset: 'Scene variation', detail: 'Replaced or adapted scenes in an approved ad', list: 300, from: 200 },
   { asset: 'Voiceover variation', detail: 'New voiceover or audio on an approved ad', list: 150, from: 100 },
